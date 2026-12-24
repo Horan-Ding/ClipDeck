@@ -1,0 +1,27 @@
+XiaoTie (小贴) 1.0.0 (build 37) — review instructions
+Publisher: 丁浩然 / haoran ding
+Contact: netcasemail@163.com
+Support: https://hk.jisuibenxin.com/xiaotie/support/
+Privacy policy: https://hk.jisuibenxin.com/xiaotie/private/
+
+This is a native macOS clipboard history app, distributed as a free download with two non-consumable in-app purchases:
+- dev.clipdeck.local.trial14 — “14-day Trial”, free. Full access lasts 14 x 24 hours from the original verified Apple transaction date. There is no subscription, automatic conversion or automatic charge.
+- dev.clipdeck.local.lifetime — permanent full unlock through one purchase. Planned price is CNY 68 in mainland China; the purchase screen displays StoreKit's localized price.
+
+No XiaoTie account is required. Apple handles the App Store purchase account and StoreKit transactions. iCloud sync is optional and uses the device's iCloud account, which can be different from the purchase account. There is no developer-operated account, analytics or sync server.
+
+This build addresses the feedback on 1.0.0 (build 30) under Guidelines 2.4.5 and 2.1(a). We removed direct paste, simulated keystrokes, and the Accessibility permission button. Return now copies the selected item and closes the panel. The user pastes with Command-V. The paste stack uses a manual “Copy Next Item” action.
+
+Suggested review steps:
+1. Launch the app. It lives in the menu bar. The default global shortcut is Command-Shift-V; the menu-bar icon can open the panel if that shortcut is already occupied.
+2. Read the recording notice. Before “Agree and Enable Recording”, the app does not capture new clipboard contents. Declining allows access to any existing library.
+3. Open the Purchase page in Settings or the panel's trial-status button. Start “14-day Trial” through the review purchase environment, then close the purchase window. Recording consent and iCloud consent remain separate from the purchase.
+4. In TextEdit, copy a non-sensitive sample such as “XiaoTie review sample”. Open the panel and select the saved card. Press Return to copy the card and close the panel, then press Command-V in TextEdit to paste it.
+5. To test the paste stack, add several cards to it, click “Copy Next Item” for each item, then press Command-V in the destination app.
+6. Verify text/image history, search and favorites/categories. Settings offers card/list layouts and edge positions; lists also support a centered panel.
+7. The purchase page includes Restore Purchases. A valid lifetime transaction overrides trial expiration. Cancelling or pending approval does not grant a new lifetime unlock. Refund/revocation removes the lifetime entitlement, while any remaining valid trial can still apply.
+8. If testing iCloud, explicitly enable it in the app's iCloud settings and restart. Only the user's private CloudKit database is used. Files are references rather than uploaded source files. Sync timing depends on Apple's service/network and is not guaranteed instantaneous.
+9. In Settings → Backup, export a complete backup. In Settings → Privacy, revoke recording consent or delete the library. Full deletion has a confirmation and can also clear the current system clipboard. Keep iCloud enabled and wait for deletion sync if checking remote deletion.
+
+After the trial expires, existing history is retained and can still be searched, copied, exported and deleted. New capture/import, editing/organization and paste stack require full access. Existing iCloud data/deletion sync is retained. The application has no hidden review-only unlock, accelerated clock flag, or custom login credentials.
+

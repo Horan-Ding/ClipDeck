@@ -1,0 +1,10 @@
+// Complete local-only candidate. Keeps normal app, data, and cloud configuration separate.
+#include "Project.xcconfig"
+PRODUCT_NAME = 小贴沙盒验证
+PRODUCT_BUNDLE_IDENTIFIER = dev.clipdeck.sandboxcheck
+CODE_SIGN_ENTITLEMENTS = Configuration/SandboxCandidate.entitlements
+ENABLE_APP_SANDBOX = YES
+ENABLE_USER_SELECTED_FILES = readwrite
+ICLOUD_CONTAINER_IDENTIFIER =
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) SANDBOX_CANDIDATE
+INFOPLIST_KEY_XiaotieSandboxCandidate = YES

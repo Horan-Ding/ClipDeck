@@ -1,0 +1,14 @@
+{
+  "recordType": "XiaotieItem",
+  "databaseScope": "private",
+  "fields": {
+    "document": "Asset",
+    "generation": "String",
+    "format": "Int64",
+    "blob_payload": "Asset",
+    "blob_thumbnail": "Asset",
+    "blob_textRegions": "Asset",
+    "blob_boardOrder": "Asset"
+  },
+  "note": "Deployment review checklist, not a CloudKit management API payload. Include all optional binary fields before Production deployment."
+}

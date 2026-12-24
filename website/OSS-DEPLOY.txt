@@ -1,0 +1,68 @@
+即随本心 · OSS 静态站交付说明
+
+域名：jisuibenxin.com（用户已申请，审核中）
+主站：https://jisuibenxin.com/
+小贴：https://xiaotie.jisuibenxin.com/
+隐私：https://xiaotie.jisuibenxin.com/privacy
+支持：https://xiaotie.jisuibenxin.com/support
+兼容：/privacy/、/privacy.html、/support/、/support.html、/private、/private/、/private.html
+
+一、文件与站点结构
+
+- hub/：产品合集站。将其“内容”上传到主站 Bucket 根目录。
+- xiaotie/：小贴产品页、隐私政策、支持页、404、静态资源。将其“内容”上传到小贴 Bucket 根目录。
+- exact-objects/xiaotie/：privacy、support、private 三个无后缀 HTML 文件，分别上传到小贴 Bucket 的同名根对象，详见下一节。
+- object-metadata.json：每个对象的上传源文件、目标 key、Content-Type、Cache-Control 与 SHA256。
+- deployment.json：域名、首页、404 与公开 URL 的交付配置，非已部署结果。
+
+这是纯 HTML/CSS/JavaScript，没有 Node 运行环境、数据库、接口服务器、外部字体、分析脚本或用户上传表单。只能部署到你为公开网站准备的存储位置；本包不包含任何应用签名私钥、真实剪贴板或财务资料。
+
+默认方案是两个网站 Bucket / 两个独立站点根目录：
+- 主域名 → hub 根目录。
+- xiaotie 子域名 → xiaotie 根目录。
+两个域名直接绑定同一个普通 OSS Bucket 时，默认会读到同一个根目录；OSS 不会仅凭 Host 自动选择 hub/ 或 xiaotie/。如果想只用一个 Bucket，需要由 CDN / 边缘规则配置不同的回源目录，不能只添加两个 CNAME 就当作完成。
+
+二、上传对象与静态托管设置
+
+1. 在你选定的地域准备网站存储位置，明确哪一个用于主站、哪一个用于小贴。
+2. 默认首页设为 index.html，404 页面设为 404.html。
+3. 上传 hub/ 或 xiaotie/ 的内容，保留 assets/、privacy/、support/ 等目录结构。
+4. 对小贴，再从 exact-objects/xiaotie/ 选取三个无后缀文件上传到 Bucket 根。目标对象 key 必须分别为 privacy、support、private，不能多出 exact-objects/ 前缀。
+5. 三个无后缀对象的 Content-Type 都设置为 text/html; charset=utf-8。不要保留 application/octet-stream 或 attachment 的 Content-Disposition。普通 .html、.css、.js、.svg 的类型也在清单里。
+6. 页面建议短缓存 300 秒；资源 3600 秒。本包文件名不含内容 hash，更新页面与 CSS 时应同步上传并按需要刷新 CDN，不能用长期 immutable 缓存。
+7. 给公开网站对象提供匿名只读访问；管理端保留上传权限。若你使用私有 OSS 回源的 CDN 方案，按该方案开放前端读取即可，无需改成整个账户公开。
+
+OSS 对象是扁平 key，因此线上可以同时有 privacy 和 privacy/index.html；普通本地文件系统不能同时有同名文件与目录。这也是交付包把三个根对象单独放到 exact-objects/ 的原因。上传这三个对象后，/privacy、/support、/private 不依赖 SPA 回退或 rewrite；目录版本也有实际 index.html 对象。
+
+默认 /private 返回与 /privacy 完整相同的隐私正文，并声明 /privacy 为规范链接，不用 JavaScript 跳转，便于审核器读取。以后可以在你选定的 CDN 上为 /private 增加 301 跳转，但当前包不依赖该规则。
+
+三、域名、HTTPS 与备案信息
+
+- 域名申请审核、ICP备案和存储服务接入是不同步骤。中国大陆地域的实际备案/接入校验以你所选 OSS / CDN 控制台要求为准。
+- 域名审核及接入条件满足后，再按控制台给出的准确目标设置 CNAME，绑定自定义域名与证书。
+- 全部正式页面使用 HTTPS，确保证书覆盖主域名和 xiaotie 子域名。是否使用两个独立证书或通配符证书，由实际服务选择。
+- 不把原始 OSS 默认域名当作最终 App Store 支持/隐私地址：默认域名在部分安全策略下可能将 HTML 作为附件下载。最终需在自定义域名上检查页面直接显示及 Content-Type。
+- website/site.json 中 icpNumber、policeRecordNumber 默认留空。拿到真实号码后填写并重新生成，页脚才显示对应官方链接。本包没有编造备案号，也没有把“审核中”当成备案完成。
+
+四、上线前验收
+
+逐项访问主域名首页，小贴首页，以及 /privacy、/privacy/、/privacy.html、/private、/support、/support/，确认返回 HTML 正文，不要求登录，不触发下载。
+
+检查：
+- HTTPS 正常、CSS/图标无 404、无外部分析请求。
+- 隐私页包含全部政策段落，文字与 App 内同源。
+- 手机宽度下正文、导航和目录无横向溢出。
+- 首页“小贴”链接指向产品子域名，产品页“全部作品”回到主站。
+- 当前显示“准备上架”；没有假下载链接。真实上架后，把 website/site.json 的 product.status 改为 released，填 Apple 正式商品页 URL，再重新生成。不要仅改文字而链接仍为空。
+- 支持邮箱为 netcasemail@163.com。
+- 真实政策 URL、支持 URL 可匿名访问并核验后，再填 App Store Connect；当前尚未改后台网址字段。
+
+五、可复现生成与预览
+
+在项目根目录运行：python3 scripts/build-website.py
+输出：build/website/oss-upload.zip
+源文件：website/、Assets/AppIcon.svg、Sources/ClipDeck/PrivacyPolicy.swift。
+
+项目约定仍保持：生成/验证放在 libin 或 ding；本机只编辑、接收与检查制品。预览使用 scripts/preview-website.py，绑定远端 127.0.0.1；通过 SSH 本地转发在浏览器查看，不暴露开发服务到公网。
+
+本文件只描述交付与接入，不代表域名、备案、证书、Bucket 或 App Store 已对外生效。当前没有执行 OSS 上传、DNS 修改或网站发布。

@@ -1,0 +1,61 @@
+--- a/src/matrixsearch.cpp
++++ b/src/matrixsearch.cpp
+@@ -1315,7 +1315,20 @@
+   spl_id_num_ = fixed_hzs_;
+ 
+   MatrixNode *mtrx_nd = mtrx_nd_pool_ + matrix_[pys_decoded_len_].mtrx_nd_pos;
++  // Local safety patch: malformed/exhausted backtracking state must never
++  // overwrite the fixed-size spelling arrays or follow an invalid pool link.
++  const uintptr_t pool_begin = reinterpret_cast<uintptr_t>(mtrx_nd_pool_);
++  const uintptr_t pool_end = pool_begin + sizeof(MatrixNode) * kMtrxNdPoolSize;
++  size_t backtrack_steps = 0;
+   while (mtrx_nd != mtrx_nd_pool_) {
++    const uintptr_t address = reinterpret_cast<uintptr_t>(mtrx_nd);
++    if (address < pool_begin || address >= pool_end ||
++        (address - pool_begin) % sizeof(MatrixNode) != 0 ||
++        ++backtrack_steps >= kMaxRowNum || fixed_hzs_ >= kMaxRowNum) {
++      reset_search();
++      spl_id_num_ = lma_id_num_ = 0;
++      return;
++    }
+     if (fixed_hzs_ > 0) {
+       if (mtrx_nd->step <= spl_start_[fixed_hzs_])
+         break;
+@@ -1324,10 +1337,23 @@
+     // Update the spelling segamentation information
+     unsigned char word_splstr_len = 0;
+     PoolPosType dmi_fr = mtrx_nd->dmi_fr;
+-    if ((PoolPosType)-1 != dmi_fr)
++    if ((PoolPosType)-1 != dmi_fr) {
++      if (dmi_fr >= dmi_pool_used_ || dmi_fr >= kDmiPoolSize) {
++        reset_search();
++        spl_id_num_ = lma_id_num_ = 0;
++        return;
++      }
+       word_splstr_len = dmi_pool_[dmi_fr].splstr_len;
+-
++    }
++
++    size_t spelling_steps = 0;
+     while ((PoolPosType)-1 != dmi_fr) {
++      if (dmi_fr >= dmi_pool_used_ || dmi_fr >= kDmiPoolSize ||
++          spl_id_num_ + 1 >= kMaxRowNum || ++spelling_steps > kMaxLemmaSize) {
++        reset_search();
++        spl_id_num_ = lma_id_num_ = 0;
++        return;
++      }
+       spl_start_[spl_id_num_ + 1] = mtrx_nd->step -
+           (word_splstr_len - dmi_pool_[dmi_fr].splstr_len);
+       spl_id_[spl_id_num_] = dmi_pool_[dmi_fr].spl_id;
+@@ -1336,6 +1362,11 @@
+     }
+ 
+     // Update the lemma segmentation information
++    if (lma_id_num_ + 1 >= kMaxRowNum) {
++      reset_search();
++      spl_id_num_ = lma_id_num_ = 0;
++      return;
++    }
+     lma_start_[lma_id_num_ + 1] = spl_id_num_;
+     lma_id_[lma_id_num_] = mtrx_nd->id;
+     lma_id_num_++;

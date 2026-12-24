@@ -1,0 +1,50 @@
+{
+  "status": "hk-single-host-package-prepared",
+  "domainCandidate": "jisuibenxin.com",
+  "registrationStatus": "user reported registered, pending domain review",
+  "purchasePerformed": false,
+  "hub": {
+    "purpose": "个人产品合集，当前展示小贴，未来可添加其他产品",
+    "candidateOrigin": "https://jisuibenxin.com",
+    "routes": {
+      "/": "产品合集首页"
+    }
+  },
+  "products": [
+    {
+      "slug": "xiaotie",
+      "name": "小贴",
+      "candidateOrigin": "https://xiaotie.jisuibenxin.com",
+      "routes": {
+        "/": "小贴产品介绍",
+        "/privacy": "隐私政策，推荐规范地址",
+        "/support": "使用支持与联系",
+        "/private": "可保留为 /privacy 的重定向别名"
+      }
+    }
+  ],
+  "releaseRules": [
+    "只需购买主域名，xiaotie 等子域名通过 DNS 配置，无需逐个购买",
+    "用户已确认注册主域名，仍需完成实际域名接入、HTTPS 和网页发布；上线验证前 App Store 正式网址保持待填写",
+    "确定托管服务后配置子域名、HTTPS 和所需的备案/接入手续；不因注册域名就宣称已完成托管要求",
+    "支持与隐私页面需要无需登录即可访问，公开发布后核验最终 URL、证书与页面内容"
+  ],
+  "registeredByUser": true,
+  "activeHostingPlan": {
+    "hostname": "hk.jisuibenxin.com",
+    "layout": "single",
+    "bucketRegion": "cn-hongkong",
+    "root": "/",
+    "product": "/xiaotie/",
+    "privacy": "/xiaotie/privacy/",
+    "support": "/xiaotie/support/",
+    "websiteUploadPerformedByAgent": false,
+    "certificateStatus": "Lets Encrypt certificate issued and verified, awaiting user installation on OSS",
+    "canonicalPrivacyURL": "https://hk.jisuibenxin.com/xiaotie/privacy/",
+    "supportURL": "https://hk.jisuibenxin.com/xiaotie/support/",
+    "defaultIndex": "index.html",
+    "supportSubdirectoryIndex": true,
+    "validation": "single and dual layouts passed static artifact checks; remote loopback HTTP preview blocked by host networking",
+    "certificateExpiresAtAsiaShanghai": "2027-02-07T13:20:32+08:00"
+  }
+}

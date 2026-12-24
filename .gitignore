@@ -1,0 +1,34 @@
+# Build artifacts
+.build/
+build/
+.swiftpm/
+DerivedData/
+*.xcarchive/
+*.dSYM/
+
+# macOS & Xcode user state
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+
+# Python (scripts & direct-license service)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local configs, signing materials & secrets
+Configuration/Local.xcconfig
+*.entitlements.local
+.env
+.env.*
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+
+# Local backup exports
+*.xiaotiebackup

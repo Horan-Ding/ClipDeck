@@ -1,0 +1,39 @@
+{
+  "brand": "即随本心",
+  "author": "春风不语",
+  "domain": "jisuibenxin.com",
+  "domainStatus": "registered-by-user-pending-review",
+  "email": "netcasemail@163.com",
+  "publisher": "丁浩然",
+  "copyrightYear": "2026",
+  "icpNumber": "",
+  "policeRecordNumber": "",
+  "policeRecordURL": "",
+  "externalProjects": [
+    {
+      "name": "照见己",
+      "url": "https://xinxianglab.com/",
+      "platform": "Web · 自我探索",
+      "headline": "多一个视角，\n认识自己。",
+      "description": "从大五人格、MBTI 到关系依恋，用不同的方法观察自己。也可以从传统文化中获得另一个视角，按需生成 AI 解读。",
+      "icon": "zhaojianji-icon.svg",
+      "topics": ["大五人格", "MBTI", "关系依恋", "传统文化"]
+    }
+  ],
+  "product": {
+    "name": "小贴",
+    "subdomain": "xiaotie",
+    "status": "prelaunch",
+    "appStoreURL": "",
+    "priceCNY": 68,
+    "trialDays": 14,
+    "minimumMacOS": "14"
+  },
+  "hosting": {
+    "layout": "single",
+    "hostname": "hk.jisuibenxin.com",
+    "productPath": "/xiaotie",
+    "scheme": "https",
+    "temporaryUntilMainlandFiling": true
+  }
+}

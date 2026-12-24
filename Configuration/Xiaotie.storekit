@@ -1,0 +1,59 @@
+{
+  "identifier": "F17D46EF",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.0",
+      "familyShareable": false,
+      "internalID": "1000001",
+      "localizations": [
+        {
+          "description": "14 天完整试用，到期不自动扣费",
+          "displayName": "14-day Trial",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "14-day trial, no automatic charge.",
+          "displayName": "14-day Trial",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "dev.clipdeck.local.trial14",
+      "referenceName": "14-day Trial",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "68.0",
+      "familyShareable": false,
+      "internalID": "1000002",
+      "localizations": [
+        {
+          "description": "一次购买，永久解锁小贴全部功能",
+          "displayName": "永久解锁",
+          "locale": "zh_CN"
+        },
+        {
+          "description": "One-time full unlock. No subscription.",
+          "displayName": "Lifetime Unlock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "dev.clipdeck.local.lifetime",
+      "referenceName": "永久解锁",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "DWC76J37VD",
+    "_failTransactionsEnabled": false,
+    "_locale": "zh_CN",
+    "_storefront": "CHN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

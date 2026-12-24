@@ -1,0 +1,71 @@
+{
+  "name": "小贴背面复制并返回",
+  "variant": "B-capture-current-app-and-reopen",
+  "unsignedFile": "小贴背面复制并返回.shortcut",
+  "sha256": "bda9d3b56bcd9b6c45d960a3e016b2265be5b9eae8089d2c89607e29e5375dd7",
+  "actionIdentifiers": [
+    "is.workflow.actions.getcurrentapp",
+    "is.workflow.actions.list",
+    "is.workflow.actions.choosefromlist",
+    "is.workflow.actions.setclipboard",
+    "is.workflow.actions.openapp"
+  ],
+  "fixtureCount": 5,
+  "fixturesIdenticalToVariantA": true,
+  "localClipboardOnly": true,
+  "readsCurrentClipboard": false,
+  "currentAppScope": "Current",
+  "currentAppLifetime": "Per-execution ActionOutput magic variable only",
+  "persistsCurrentApp": false,
+  "clipboardContainsCurrentApp": false,
+  "opensApps": "Final action dynamically references the App captured at workflow start",
+  "opensURLs": false,
+  "networkActions": false,
+  "fileActions": false,
+  "scriptingActions": false,
+  "asksForPersonalInput": false,
+  "showsPostCopyAlert": false,
+  "automaticPaste": false,
+  "automaticReturnImplemented": true,
+  "automaticReturnVerifiedOnIPhone": false,
+  "shortcutSigned": false,
+  "shortcutImported": false,
+  "shortcutExecuted": false,
+  "validationPerformed": [
+    "Static action allowlist and variable-reference checks",
+    "Binary plist round-trip parsing"
+  ],
+  "cancelBehavior": "Expected native Choose from List cancellation stops execution; no cancellation return handler; unverified on iPhone",
+  "serializationReferences": [
+    {
+      "shareURL": "https://www.icloud.com/shortcuts/c849b4e9c27e492787a661a30de6b028",
+      "contextURL": "https://www.reddit.com/r/shortcuts/comments/1iq5k90/",
+      "unsignedPlistSHA256": "1ceab5b013b7ba8b3b704d0f7f02bed9c86215b1b6da70bf6b327a976eb40bba",
+      "verifiedFields": [
+        "getcurrentapp action identifier and UUID output",
+        "openapp WFSelectedApp accepts an ActionOutput WFTextTokenAttachment",
+        "WFSelectedApp OutputUUID references the getcurrentapp UUID"
+      ]
+    },
+    {
+      "shareURL": "https://www.icloud.com/shortcuts/7f69660bbdca41e19673df140ad335fe",
+      "contextURL": "https://www.reddit.com/r/shortcuts/comments/1hp6y15/",
+      "unsignedPlistSHA256": "78a51a89b22c4db746f931c37fa25d4577d8b50022233463e36cbe5e65854b89",
+      "verifiedFields": [
+        "getcurrentapp supports WFVisibleAppScope = Current",
+        "getcurrentapp output is identified by its UUID"
+      ]
+    }
+  ],
+  "referenceValidationScope": "Only serialization was confirmed from public exports; no reference shortcut executed",
+  "provenanceFile": "return-serialization-provenance.md",
+  "remainingValidation": [
+    "Apple signing and import recognition of all five actions and magic-variable links",
+    "Selected fixed text reaches the local clipboard",
+    "Cancellation stops before Copy and Open App",
+    "Back Tap on iPhone captures the originating App before chooser presentation",
+    "Completion returns to the originating App and preserves its input focus",
+    "Home Screen and unavailable originating-App behavior"
+  ],
+  "useCondition": "Fallback only if physical-device variant A testing leaves the original App"
+}

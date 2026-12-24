@@ -1,0 +1,40 @@
+{
+  "name": "小贴背面复制",
+  "variant": "A-in-place-system-picker",
+  "unsignedFile": "小贴背面复制.shortcut",
+  "sha256": "ca1be91fd48dad766fc5deead2d802d63391b93d0ddf6d6c9579e9c52036e06d",
+  "actionIdentifiers": [
+    "is.workflow.actions.list",
+    "is.workflow.actions.choosefromlist",
+    "is.workflow.actions.setclipboard"
+  ],
+  "fixtureCount": 5,
+  "localClipboardOnly": true,
+  "readsCurrentClipboard": false,
+  "opensAppsOrURLs": false,
+  "networkActions": false,
+  "fileActions": false,
+  "scriptingActions": false,
+  "asksForPersonalInput": false,
+  "showsPostCopyAlert": false,
+  "automaticPaste": false,
+  "automaticReturnToArbitraryAppClaimed": false,
+  "cancelBehavior": "Native Choose from List cancellation should stop the shortcut; confirm on iPhone before acceptance",
+  "appleSerializationReference": {
+    "available": true,
+    "path": "/System/Library/PrivateFrameworks/WorkflowKit.framework/Versions/A/Resources/Gallery.bundle/Contents/Resources/GetStartedWithModels.wflow",
+    "sha256": "896d613d2abd83819beb676a259bd7510734a458e4584f2716a6fa8a08aebb35",
+    "stringArrayListFormatConfirmed": true,
+    "actionOutputAttachmentFormatConfirmed": true,
+    "workflowRootMetadataMatchesBundledSample": true
+  },
+  "remainingValidation": [
+    "Apple shortcuts sign accepts this unsigned artifact",
+    "Import UI recognizes all three actions and both ActionOutput links",
+    "Single selection copies only selected text; cancelling does not write clipboard",
+    "Back Tap invocation, foreground retention and text-input focus on iPhone"
+  ],
+  "enhancedVariantB": "Separate generator generate_return_shortcut.py prepares B. Current availability, signing, deployment and execution status are recorded in currentRuntimeValidationRecord.",
+  "manifestScope": "Static authoring snapshot; remainingValidation lists checks outstanding at artifact generation, not current device state.",
+  "currentRuntimeValidationRecord": "../../build/ios-shortcuts-20261111/validation-result.json"
+}

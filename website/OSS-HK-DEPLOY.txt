@@ -1,0 +1,32 @@
+hk.jisuibenxin.com 单域名 OSS 上传步骤
+
+1. 解压 oss-upload.zip。解压后第一层直接有 index.html、404.html、assets/、xiaotie/，没有 hub/ 或 site/ 包装层。
+2. 把解压后的“文件和目录本身”上传到当前香港 Bucket 的根目录，覆盖同名网站文件。不要再套一层文件夹。
+3. 在 OSS 的静态页面配置中：
+   - 默认首页：index.html
+   - 默认 404 页：404.html
+   - 子目录首页：开通
+   - 文件 404 规则：Redirect（重定向至目录）
+4. 这些对象应以 HTML 展示而非附件下载：index.html、xiaotie/index.html、xiaotie/privacy.html、xiaotie/privacy/index.html 等；Content-Type 使用 text/html; charset=utf-8，不设置 attachment。
+5. 网站对象需允许公开读取。当前已存在的 /hub/index.html 和 /xiaotie/index.html 可访问，不必为了根地址的 403 就开放 Bucket 列表权限；正确配置静态首页后，用户应读取首页对象。
+6. HTTPS 证书使用 hk.jisuibenxin.com 的证书链和匹配私钥，在 OSS“证书托管”中配置。证书/私钥不属于网站包，不要作为公开网站对象上传。
+
+正确地址：
+https://hk.jisuibenxin.com/
+https://hk.jisuibenxin.com/xiaotie/
+https://hk.jisuibenxin.com/xiaotie/privacy/
+https://hk.jisuibenxin.com/xiaotie/support/
+
+直接文件地址（不依赖子目录首页，可用于定位问题）：
+https://hk.jisuibenxin.com/index.html
+https://hk.jisuibenxin.com/xiaotie/index.html
+https://hk.jisuibenxin.com/xiaotie/privacy.html
+https://hk.jisuibenxin.com/xiaotie/support.html
+
+/private 别名仍在小贴目录内，正文与隐私政策完全相同，规范链接指向 /xiaotie/privacy/。
+
+本包内所有主站/小贴导航都使用当前单域名路径，canonical、sitemap 和分享元数据也统一到 hk.jisuibenxin.com；不再跳到尚未上线的根域名或 xiaotie 子域名。
+
+旧 hub/ 目录不是本包首页，不需要把其内容再单独合并。先验证新首页、样式、隐私和支持页正常，再按需要清理旧目录；本次没有替你删除 Bucket 中的任何文件。
+
+上传完成且证书托管生效后，再检查 HTTPS 主机名、页面 200、CSS Content-Type 和全部链接。App Store 网址应在公网验证后填写，当前仍未修改。

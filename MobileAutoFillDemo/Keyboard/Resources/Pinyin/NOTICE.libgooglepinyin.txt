@@ -1,0 +1,19 @@
+libgooglepinyin 0.1.2 / Android AOSP Pinyin decoder
+
+Copyright 2011 Weng Xuetian (csslayer)
+Copyright 2008, 2009, 2010 The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+
+The bundled binary dictionary is generated from rawdict_utf16_65105_freq.txt
+and valid_utf16.txt in the same upstream source archive. Debian's verified
+source copyright declaration covers all upstream files under Apache-2.0.
+No Rime luna-pinyin, rime-essay or other GPL/LGPL dictionary is bundled.
+
+Local modifications: src/dicttrie.cpp adds explicit fixed-capacity pool bounds
+checks and counts only stored parsing marks, fixing a heap-buffer-overflow
+reproduced on long repeated-letter input. src/matrixsearch.cpp additionally bounds backtracking pointers and spelling
+arrays, falling back to raw input if the fixed search state is exhausted.
+The exact patches accompany the source.
+A small C bridge, Swift adapter and authored build scripts are part of this demo.
+Source: https://deb.debian.org/debian/pool/main/libg/libgooglepinyin/
+Upstream archive: https://code.google.com/archive/p/libgooglepinyin/

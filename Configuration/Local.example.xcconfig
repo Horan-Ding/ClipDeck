@@ -1,0 +1,7 @@
+// Copy this file to Local.xcconfig (ignored by Git) and replace all placeholders.
+DEVELOPMENT_TEAM = REPLACE_WITH_YOUR_TEAM_ID
+PRODUCT_BUNDLE_IDENTIFIER = your.reverse.domain.ClipDeck
+ICLOUD_CONTAINER_IDENTIFIER = iCloud.your.reverse.domain.ClipDeck
+CODE_SIGN_ENTITLEMENTS = Configuration/ClipDeck.entitlements
+ICLOUD_ENVIRONMENT = Development
+APS_ENVIRONMENT = development

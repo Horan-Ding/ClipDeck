@@ -1,0 +1,7 @@
+// Isolated sandbox app with real StoreKit code; no cloud access or normal library.
+#include "SandboxCandidate.xcconfig"
+PRODUCT_NAME = 小贴购买验证
+PRODUCT_BUNDLE_IDENTIFIER = dev.clipdeck.commercecandidate
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) COMMERCE_CANDIDATE
+
+ENABLE_TESTABILITY = YES

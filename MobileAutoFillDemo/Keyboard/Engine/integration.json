@@ -1,0 +1,13 @@
+{
+  "engine": "libgooglepinyin 0.1.2 (Android AOSP Pinyin decoder)",
+  "includePaths": ["Keyboard/Vendor/libgooglepinyin/include"],
+  "libraryPaths": [],
+  "linkerFlags": ["-lc++"],
+  "bridgingHeader": "Keyboard/Engine/XTPinyinBridge.h",
+  "resourceDirectories": ["Keyboard/Resources/Pinyin"],
+  "frameworks": [],
+  "libraries": ["Keyboard/Vendor/libgooglepinyin-ios/libgooglepinyin.a"],
+  "cxxLanguageStandard": "c++11",
+  "minimumIOSVersion": "18.0",
+  "supportedDeviceArchitecture": "arm64"
+}

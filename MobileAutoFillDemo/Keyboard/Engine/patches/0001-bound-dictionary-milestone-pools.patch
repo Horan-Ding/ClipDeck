@@ -1,0 +1,42 @@
+--- a/src/dicttrie.cpp
++++ b/src/dicttrie.cpp
+@@ -366,7 +366,14 @@
+                                       const DictExtPara *dep,
+                                       LmaPsbItem *lpi_items, size_t lpi_max,
+                                       size_t *lpi_num) {
+-  if (NULL == dep)
++  // Local safety patch: the upstream fixed-capacity pools must not produce
++  // handles or parsing-mark counts beyond their allocations on long input.
++  if (NULL == dep || NULL == lpi_num)
++    return 0;
++  *lpi_num = 0;
++  if (mile_stones_pos_ >= kMaxMileStone ||
++      parsing_marks_pos_ >= kMaxParsingMark ||
++      (from_handle > 0 && from_handle >= mile_stones_pos_))
+     return 0;
+ 
+   // from LmaNodeLE0 (root) to LmaNodeLE0
+@@ -496,9 +503,9 @@
+                 mile_stones_[mile_stones_pos_].mark_start =
+                   parsing_marks_pos_;
+               parsing_marks_pos_++;
++              // Count only marks actually stored in the bounded pool.
++              ret_val++;
+             }
+-
+-            ret_val++;
+           }
+           break;
+         }  // for son_pos
+@@ -574,9 +581,9 @@
+                 mile_stones_[mile_stones_pos_].mark_start =
+                   parsing_marks_pos_;
+               parsing_marks_pos_++;
++              // Count only marks actually stored in the bounded pool.
++              ret_val++;
+             }
+-
+-            ret_val++;
+           }
+           break;
+         }

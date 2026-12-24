@@ -1,0 +1,66 @@
+小贴正式审核提交记录（正在等待审核，2026-11-10）
+
+等待 Apple 处理期间已可完成：
+[x] 14 天试用和买断代码、本地 StoreKit 验收。
+[x] 用户确认永久解锁 CNY 68，无订阅；App 本体免费。
+[x] 中文名称/副标题/描述/关键词/宣传文本草案及字段长度检查。
+[x] 两个内购商品的 ID、类型、零价/68 元、本地化及审核说明填写包。
+[x] 支持页及隐私页已发布至 hk.jisuibenxin.com，HTTPS 和完整正文验证通过。
+[x] 审核操作说明、权限用途、无登录账号、试用到期行为说明。
+[x] 隐私标签候选答案和 Required Reason API 复核。
+[x] build 30 正式签名包及制品检查；CA92.1 与 35F9.1 声明已核对。
+[x] 四张商店截图成品已在 ding 生成并逐张复核：2560×1600、无 alpha、最终生产视图与自有演示资料；已上传 Apple。
+
+需在 Apple 后台继续确认：
+[x] 2026-11-09 Apple 后台核对：付费协议有效、银行账户可用、两张税表使用中；未修改银行税务。
+[x] 已创建 trial14 和 lifetime 两个 Non-Consumable 草稿。
+[x] 两个商品的简体中文名称、描述和审核备注已保存。
+[x] App 本体价格为 0，试用国区价格为 0，买断国区价格为 ¥68；App 与两个内购的首发供应草稿均为中国大陆。
+[x] 两个内购审核图均已上传并保存：2560×1600 无 alpha PNG，来自原生 StoreKit 购买页。
+[x] 后台已提供并选取免费试用零价及中国大陆买断价 CNY 68；无折扣或订阅。
+[x] ding 最新实际 Apple 商品发现通过：中国大陆 CHN，trial14 ¥0、lifetime ¥68；无本地 StoreKit fixture，未购买或恢复。早先 USA 结果仅为历史记录。
+[x] 本机真实Sandbox核心四场景已独立核对通过：试用、取消买断、确认买断、恢复购买；证据见sandbox-acceptance-31/primary-acceptance-summary.json及after-four-steps-actions.jsonl。
+[ ] 真实跨设备权益、真实退款和待批准仍未验收；核心四场景通过不代表全部发布验收完成。
+[x] 公开 HTTPS 支持/隐私政策地址发布并验证。
+[x] 已将已验证的 hk 支持、营销、隐私网址填入 Apple 后台。
+[x] 四张 Mac 2560×1600 商店图已上传，后台显示 4/10，保存按钮禁用，未有待保存修改。
+[x] 年龄问卷按实际功能填写并保存：4+（存在地区例外），内容版权声明已保存。
+[x] 隐私标签已核对，用户当场确认后发布“未收集数据”。
+[x] 用户提供的审核联系电话已写入 Apple 后台，号码不保存在源码或发布文件中；手动发布方式已保存。
+[x] 本次按中国大陆既定范围正式送审；仍为手动发布，开售需另行授权。
+[x] 最新 build 30 Apple 服务端 Validate 通过（2026-11-09）。
+[x] build 30 已于 2026-11-09 15:56 上传成功，Apple 返回开始处理。
+[x] build 30 处理完成，已选入版本草稿并保存出口合规问卷。
+[x] 中国大陆 Sandbox 测试员已创建并确认存在；不保存账号或密码。
+[x] 已恢复后台登录；App 1.0.0 / build 30 与两个内购已加入同一个 macOS 审核草稿，显示“准备提交项目(3)”/“可供审核”。
+[x] TestFlight“小贴内部验收”关闭自动分发，仅添加已有账户持有人/管理员本人；当前实际关联30+31，1名测试员、2个构建。31已加入组并显示“正在测试”。
+[x] 商店图上传、三项审核草稿、TestFlight 内部组证据图均已由父任务逐张视觉核验。
+[x] 检测到共享偏好后立即回滚：临时写0使正常域查询也变化，已恢复并复核两域均1/1；当时PID85323未变。隔离失败，未关闭正常记录；该旧PID随后退出，最终已重开原0.7.0为71724。
+[x] 仅交易页 build 31 已在 libin 完成目标macOS14的arm64/x86_64编译，取回SHA核对通过，47项完整源码清单及实际lipo双架构检查通过；不初始化AppController/ClipStore、不录制剪贴板或连接CloudKit。
+[x] 31已静态组装独立归档、本机Apple Distribution签名并核对最小4项entitlements（sandbox/network/team/appID，无CloudKit）；正式30归档只读。
+[x] 31的Apple validation通过：ContentDelivery.log为VERIFY SUCCEEDED with no errors，Xcode为EXPORT SUCCEEDED。两个ExportOptions均已设置testFlightInternalTestingOnly=true；该内部专用构建不能用于外部TestFlight或App Store分发。
+[x] 31上传成功：CLI exit0，日志明确UPLOAD SUCCEEDED / Upload succeeded / Uploaded package is processing；exportSucceeded/appleUploadAcknowledged/appleProcessingStarted均通过。后台随后显示“内部”/“准备测试”，加入内部组后为“正在测试”。上传session97201已结束，无后台上传任务。
+[x] 31仅内部验收；正式送审为App30+两个内购共三项，已提交成功，正在等待审核，未开售。
+[x] 组中30未移除：AX点击无效，坐标点击被自动安全审查拒绝（无法验证坐标，可能误移其他构建关联），已停止移除且未绕过；改由用户只安装31并核对实际版本。
+[x] ding已安装TestFlight客户端4.4.0；旧侧载助手58001已停止。正常0.7.0程序代码已私有备份，无历史资料复制。安装31后旧PID85323曾退出，最终已停止31并重开原正常版为PID71724。
+[x] 用户已接受邀请并实际安装31：/Applications/小贴.app的CFBuild31、内部marker=true、codesign strict通过、_MASReceipt文件存在（未读原文）；旧~/Applications/小贴.app仍build19。
+[x] 31首次进程67959，按精确路径重启--verify-on-launch后PID68119；shared已成功验证appEnvironment=sandbox，下载来源与Sandbox AppTransaction可标通过。
+[x] 用户已在ding App Store→设置的Sandbox入口登录并重新验证；31最新refresh-sandbox-receipt end=verified，appEnvironment=sandbox、storefront=CHN、trialPriceCNY=0/lifetimePriceCNY=68、gate=true，完整门禁通过，先前storefront阻塞已解决。
+[x] 四步实际交易已核对：试用verified；取消买断后无新增永久权益；买断verified后才出现永久凭证；restore completed且两张凭证均sandbox verified，原试用日期始终2026-11-10T06:58:40.000Z。最终“已永久解锁”、allowsPaidFeatures=true。
+[x] 记录额外失败：首次买断尝试于06:59:21.830Z返回StoreKitError.unknown(2)，只有原试用凭证，无新增永久权益；随后取消仍无life，之后重试成功。合法试用权益保留，不能写成失败期间所有付费功能都未解锁。
+[x] 31冷启动通过：07:20:04Z仍Sandbox/CHN、已永久解锁、2张已验证Sandbox凭证，原trial/lifetime日期保留；purchaseEndCount仍4（含unknown失败及取消）、restoreEndCount1，无新增交易。
+[x] 清理完成：仅停止/Applications的31验收进程，核对原~/Applications为0.7.0/build19、codesign strict有效、二进制与私有备份cmp一致后重开，实测PID71724。旧文件未改、未从备份覆盖。
+[x] 31程序及TestFlight仍安装，无卸载、数据删除或偏好再次修改。早先审批并发/断流技术故障已通过原审批路径重试获准并解决，非unsafe拒绝。
+[x] 用户明确“提交正式审核吧”后已点击最终提交；Apple确认“已提交3个项目”，正式状态正在等待审核。提交为1.0.0/build30+trial14（6831529970）+永久解锁（6831532526），未选内部31。
+
+历史测试阻塞（2026-11-09 晚，已由下述 11 月 10 日进度取代）：用户已离开办公室，远端 SSH 不可用；已停止所有连接探针，不在本机运行 App 或测试。ding 此前已验证解锁，不能继续沿用“锁屏导致截图空白”的判断：解锁后旧 cacheDisplay 导出仍为全零。最新 ScreenCaptureKit currentProcess 导出方案尚未完成远端构建/运行验证；最新交易验收助手已编译，尚待本机签名和部署到 ding。办公室网络恢复后继续截图和真实 Sandbox 交易。
+
+本轮授权边界：用户明确授权正式App Review提交，覆盖此前仅草稿边界；不授权开售或接受新的法律协议。已提交仍采用手动发布，salesEnabled=false；未改银行税务或上传真实历史。
+素材与名称的公开初筛/终版视觉复核范围见 docs/review/，Apple Validate 不等于知识产权或审核获批。
+
+可复现准备：python3 scripts/prepare-store-materials.py
+代码/交易测试及 Swift 构建仅在 libin/ding 进行；本机只编辑、签名和检查制品。
+
+2026-11-10 正式送审：约16:35:28上海时间本机观察Apple接受3项提交，状态正在等待审核；并非Apple精确服务器秒。Submission ID46ed596e-33f4-4588-ad03-fbcf3115a848，证据reports/app-review-submitted.png已视觉核验。正式30+两个IAP，31仍仅内部；手动发布且未开售。本机核心交易/冷启动/清理已通过，额外unknown失败后重试事实保留；真实跨设备/退款/待批准未覆盖，allReleaseAcceptancePassed=false。审批并发和浏览器kernel超时已解决，不再是阻塞。
+
+提交回执：build/store-release-20261110/reports/app-review-submission-result.json。详情：https://appstoreconnect.apple.com/apps/6831480984/distribution/reviewsubmissions/details/46ed596e-33f4-4588-ad03-fbcf3115a848 。Apple提示审核可能需要48小时，完成后邮件通知。

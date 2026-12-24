@@ -1,0 +1,4 @@
+#include "SandboxCloudCandidate.xcconfig"
+ICLOUD_ENVIRONMENT = Production
+// This package uses a development device profile to test the Production database.
+APS_ENVIRONMENT = development

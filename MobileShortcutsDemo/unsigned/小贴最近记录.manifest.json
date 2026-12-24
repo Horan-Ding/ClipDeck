@@ -1,0 +1,100 @@
+{
+  "name": "小贴最近记录",
+  "variant": "C-dynamic-mobile-library",
+  "recordScope": "Static authoring snapshot; physical-device validation is separate",
+  "unsignedFile": "小贴最近记录.shortcut",
+  "sha256": "ee2b28cc972ec108fb1ae17d902e10b758cf430144852661497de9d66eb40198",
+  "actionIdentifiers": [
+    "dev.xiaotie.autofilldemo.GetRecentClipsIntent",
+    "is.workflow.actions.conditional",
+    "is.workflow.actions.choosefromlist",
+    "is.workflow.actions.setclipboard",
+    "is.workflow.actions.conditional",
+    "is.workflow.actions.showresult",
+    "is.workflow.actions.conditional"
+  ],
+  "companionIntent": {
+    "path": "MobileAutoFillDemo/App/MobileShortcuts.swift",
+    "sha256": "03b6f0863dde0e21d214764e7fcbcd70dc3d18224c939b5b22f9cbf72ffb7984",
+    "intentType": "GetRecentClipsIntent",
+    "parameter": "limit",
+    "parameterType": "Int",
+    "parameterDefault": 30,
+    "outputType": "[String]",
+    "openAppWhenRun": false,
+    "sourceReviewedOnly": false,
+    "compiledMetadataVerified": true,
+    "compiledMetadata": {
+      "path": "build/ios-keyboard-20261111/unsigned/MobileAutoFillDemo.xcarchive/Products/Applications/小贴填充演示.app/Metadata.appintents/extract.actionsdata",
+      "sha256": "d3fcced1edaf98045c09835f5fb330b2c371e65ae42bef45fc8827e604b75aae",
+      "reviewedOn": "2026-11-11",
+      "identifier": "GetRecentClipsIntent",
+      "fullyQualifiedTypeName": "XiaotieFillDemo.GetRecentClipsIntent",
+      "parameterName": "limit",
+      "parameterIsOptional": false,
+      "parameterIsInput": false,
+      "parameterDefault": 30,
+      "parameterPrimitiveTypeIdentifier": 2,
+      "outputType": "array-string",
+      "outputElementPrimitiveTypeIdentifier": 0,
+      "openAppWhenRun": false,
+      "authenticationPolicy": 2,
+      "bundleIdentifierVerifiedFromAppInfo": "dev.xiaotie.autofilldemo",
+      "displayNameVerifiedFromAppInfo": "小贴输入法演示",
+      "hostVersion": "0.2.0",
+      "hostBuild": "3",
+      "teamIdentifierVerification": "DWC76J37VD remains the supplied signing configuration; the unsigned archive has no signed Team value",
+      "runtimeParameterResolutionVerified": false
+    }
+  },
+  "explicitRecordLimit": 30,
+  "fixedFixtureCount": 0,
+  "readsCurrentClipboard": false,
+  "readsRecentMobileLibraryAtRuntime": true,
+  "recordsReadDuringGeneration": false,
+  "localClipboardOnly": true,
+  "emptyRecordsBehavior": "Native If Has Any Value guards Choose and Copy; empty arm shows a result and ends without clipboard actions",
+  "cancelBehavior": "Native Choose from List cancellation is expected to stop before Copy; not verified for this dynamic artifact",
+  "opensAppsOrURLs": false,
+  "networkActionsInShortcut": false,
+  "fileActionsInShortcut": false,
+  "scriptingActions": false,
+  "persistsFetchedList": false,
+  "logsRecordText": false,
+  "automaticPaste": false,
+  "automaticReturn": false,
+  "shortcutSigned": false,
+  "shortcutImported": false,
+  "shortcutExecuted": false,
+  "physicalDeviceValidation": "pending-for-this-dynamic-artifact",
+  "serializationReferences": [
+    {
+      "shareURL": "https://www.icloud.com/shortcuts/92af31e498984175abb536b38b2469c2",
+      "contextURL": "https://0xff.nu/ios-shortcuts/",
+      "unsignedPlistSHA256": "23127c24f8b9d294fe2dd197437b5011c41078a0f38e6841c964185c6ab044f1",
+      "verifiedFields": [
+        "Custom AppIntent action identifier is BundleIdentifier.IntentTypeName",
+        "AppIntentDescriptor has AppIntentIdentifier, BundleIdentifier, Name, TeamIdentifier",
+        "Intent parameters are adjacent to AppIntentDescriptor and use Swift field names",
+        "Conditional WFInput uses Type=Variable plus a nested WFTextTokenAttachment",
+        "Conditional start/otherwise/end use one GroupingIdentifier and modes 0/1/2"
+      ]
+    }
+  ],
+  "provenanceFile": "dynamic-serialization-provenance.md",
+  "validationPerformed": [
+    "Static action/branch/reference checks",
+    "Binary plist round-trip parsing",
+    "Companion Swift signature agreement",
+    "Compiled intent identifier, parameter/default, output, authentication and open-App metadata agreement",
+    "Companion bundle identifier and display name agree with archived App Info.plist"
+  ],
+  "remainingValidation": [
+    "Apple signing and import recognition",
+    "Explicit integer limit resolves without prompting",
+    "Fresh dynamic records appear as separate full strings",
+    "Zero records and cancellation leave the existing clipboard unchanged",
+    "A selected record copies correctly, including multiline and emoji",
+    "Back Tap host retention and input behavior per tested App"
+  ]
+}

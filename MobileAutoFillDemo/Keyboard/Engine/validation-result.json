@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "candidateFound": true,
+      "committed": "你好",
+      "expected": "你好",
+      "fixture": "nihao"
+    },
+    {
+      "candidateFound": true,
+      "committed": "中国",
+      "expected": "中国",
+      "fixture": "zhongguo"
+    },
+    {
+      "candidateFound": true,
+      "committed": "中文",
+      "expected": "中文",
+      "fixture": "zhongwen"
+    },
+    {
+      "candidateFound": true,
+      "committed": "输入法",
+      "expected": "输入法",
+      "fixture": "shurufa"
+    },
+    {
+      "candidateFound": true,
+      "committed": "我爱中国",
+      "expected": "我爱中国",
+      "fixture": "woaizhongguo"
+    },
+    {
+      "candidateFound": true,
+      "committed": "今天天气很好",
+      "expected": "今天天气很好",
+      "fixture": "jintiantianqihenhao"
+    },
+    {
+      "fixture": "partial-selection",
+      "passed": true,
+      "remaining": "zhongguo"
+    },
+    {
+      "fixture": "backspace-and-retype",
+      "passed": true
+    },
+    {
+      "fixture": "raw-and-reset",
+      "passed": true
+    },
+    {
+      "fixture": "length-and-index-bounds",
+      "passed": true
+    },
+    {
+      "fixture": "deterministic-random-keys-and-selection",
+      "iterations": 512,
+      "passed": true
+    },
+    {
+      "fixture": "missing-resource-fallback",
+      "passed": true
+    }
+  ],
+  "engine": "libgooglepinyin 0.1.2 / Swift adapter",
+  "passed": true,
+  "phoneKeyboardRuntimeValidated": false,
+  "source": "remote executable with fixed non-personal fixtures",
+  "addressSanitizerEnabled": false
+}

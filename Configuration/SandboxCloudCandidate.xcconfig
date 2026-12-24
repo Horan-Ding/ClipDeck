@@ -1,0 +1,5 @@
+#include "SandboxCandidate.xcconfig"
+CODE_SIGN_ENTITLEMENTS = Configuration/SandboxCloudCandidate.entitlements
+ICLOUD_CONTAINER_IDENTIFIER = iCloud.dev.clipdeck.local
+ICLOUD_ENVIRONMENT = Development
+APS_ENVIRONMENT = development

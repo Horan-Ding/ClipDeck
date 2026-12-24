@@ -1,0 +1,16 @@
+PRODUCT_NAME = 小贴
+PRODUCT_MODULE_NAME = ClipDeck
+EXECUTABLE_NAME = ClipDeck
+PRODUCT_BUNDLE_IDENTIFIER = dev.clipdeck.app
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_VERSION = 5.0
+INFOPLIST_FILE = Configuration/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+CODE_SIGN_STYLE = Automatic
+ENABLE_HARDENED_RUNTIME = YES
+CODE_SIGN_ENTITLEMENTS =
+ICLOUD_CONTAINER_IDENTIFIER =
+ICLOUD_ENVIRONMENT = Development
+APS_ENVIRONMENT = development
+// Copy Local.example.xcconfig to Local.xcconfig to configure your own Apple team.
+#include? "Local.xcconfig"

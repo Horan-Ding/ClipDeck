@@ -1,0 +1,22 @@
+小贴 App Store 隐私标签草案 — 尚未在后台提交
+适用范围：1.0.0 / build 30 候选源码、无第三方 Swift 包、CloudKit 私人数据库、StoreKit 2。
+
+候选回答：不用于跟踪；未向开发者或其分析/广告合作方收集用户数据。最终后台答案需要按本次商店构建和 Apple 的问卷逐项核对，不以“没有自建服务器”一条理由直接决定。
+
+依据及边界：
+1. 剪贴板文字、图片、富文本、OCR、来源、设备名、收藏/分类：默认在本机处理。启用同步后写入用户自己的 CloudKit privateCloudDatabase。没有面向开发者的内容上传、公共 CloudKit 数据库、日志收集或分析 SDK；开发者不接收其他用户的私有历史。
+2. 交易：Apple 处理购买，App 本机验证已签名交易。没有把收据、交易 ID、购买记录发给开发者服务器；App 不读取支付卡信息。Apple 官方说明：开发者不需要申报由 Apple 收集的数据，但如果从 Apple 框架/服务收集数据，则要说明自己收集的范围。
+3. 日志：CloudPush 的系统日志仅为注册/推送状态和错误域/码，不记录剪贴板正文、原始推送 token、交易 JWS 或支付资料。没有将日志自动发送给开发者。
+4. 首次记录同意、iCloud 同意、忽略应用/保留期限、导出、全部删除、自动备份删除已经实现；它们属于产品内处理告知，不等同于 App Store 的“collected”定义。
+5. 支持邮件：静态支持页只有 mailto 链接，没有上传表单、跟踪脚本或反馈 SDK；用户在邮箱自行发送信息。收到的支持邮件用于回复请求，应按 Apple 对非主要/偶发/自愿支持数据的可选披露条件再次确认；不要求用户提交整份剪贴板历史。
+
+如果后续加入开发者可访问的 CloudKit 服务、崩溃/行为分析 SDK、应用内支持上传或服务器验单，必须重新评估标签。不能照用此草案。
+
+Required Reason API manifest（与隐私标签是两项检查）：
+- NSPrivacyAccessedAPICategoryUserDefaults / CA92.1：本应用偏好、记录/云同步许可和本机时钟检查点。
+- NSPrivacyAccessedAPICategorySystemBootTime / 35F9.1：CommerceClock 用 systemUptime 计算应用会话内经过的时间，防止本机时钟回拨延长已观察到的试用。没有传输启动时间或该时钟检查点；备份设置白名单不包含它。
+- NSPrivacyTracking=false；CollectedDataTypes 为空。此清单不是对 Apple 服务端审核结论的承诺。
+
+官方依据（2026-11-06 已读取）：
+https://developer.apple.com/app-store/app-privacy-details/
+https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype

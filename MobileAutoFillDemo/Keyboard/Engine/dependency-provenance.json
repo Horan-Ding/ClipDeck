@@ -1,0 +1,32 @@
+{
+  "selectedEngine": "libgooglepinyin 0.1.2",
+  "selectionReason": "Mature Android AOSP full-pinyin/sentence decoder with a self-contained Apache-2.0 dictionary; no third-party runtime frameworks or GPL/LGPL language data required. Rime native dependency graph was substantially heavier for this device demo.",
+  "sourceOrigin": "Debian official source distribution",
+  "sourceBaseURL": "https://deb.debian.org/debian/pool/main/libg/libgooglepinyin/",
+  "sourceArchive": "libgooglepinyin_0.1.2.orig.tar.bz2",
+  "sourceArchiveSHA256": "1a339ae45721a60b9fadd15e43c34b9bb27af3bb999c00ed0d88b4084cfd0637",
+  "sourceArchiveBytes": 1348557,
+  "checksumVerification": "Compared the downloaded source archive SHA256 with Checksums-Sha256 in Debian libgooglepinyin_0.1.2-8.1.dsc; matched. The Debian archive signature itself has not been locally verified.",
+  "engineLicense": "Apache-2.0",
+  "dictionaryLicense": "Apache-2.0 according to Debian debian/copyright Files:* declaration, covering rawdict_utf16_65105_freq.txt and valid_utf16.txt",
+  "licenseTextSource": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+  "licenseTextSHA256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "runtimeNetwork": false,
+  "userDictionary": "Private keyboard sandbox Application Support/PinyinLocal, excluded from device backup; not App Group/CloudKit",
+  "upstreamSourceModified": true,
+  "rimeOrLGPLDataBundled": false,
+  "githubConnectorAttempt": "oo-github get_repository failed app_not_found / github is not connected; no GitHub API or account bypass was used.",
+  "localPatch": {
+    "path": "Engine/patches/0001-bound-dictionary-milestone-pools.patch",
+    "reason": "AddressSanitizer fixed-input test reproduced an upstream heap-buffer-overflow after dictionary milestone pool exhaustion on a 39-character repeated-letter composition. Guard exhausted pools and count only parsing marks actually written.",
+    "scope": "src/dicttrie.cpp and src/matrixsearch.cpp only; no dictionary or decoding-score changes; invalid/exhausted backtracking state fails to raw-input fallback",
+    "additionalPath": "Engine/patches/0002-bound-decoder-backtracking.patch"
+  },
+  "dictionaryEntryCount": 65105,
+  "deliveredLibrarySHA256": "5f11008c068a9e430caf1a5d5c05a9bf11e8836c4d1387dcd3e71ea3c695a3f0",
+  "deliveredDictionarySHA256": "dc1663160a5312c49300a8149d71e44a305c97a86383eb124e8b2faea4606c90",
+  "remoteSourceManifestMatched": true,
+  "remoteNormalValidationPassed": true,
+  "remoteAddressSanitizerValidationPassed": true,
+  "phoneKeyboardRuntimeValidated": false
+}

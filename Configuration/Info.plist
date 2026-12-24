@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleName</key><string>小贴</string>
+    <key>CFBundleDisplayName</key><string>小贴</string>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleExecutable</key><string>ClipDeck</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.7.5</string>
+    <key>CFBundleVersion</key><string>36</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>CloudKitContainerIdentifier</key><string>$(ICLOUD_CONTAINER_IDENTIFIER)</string>
+    <key>CloudKitEnvironment</key><string>$(ICLOUD_ENVIRONMENT)</string>
+    <key>UTExportedTypeDeclarations</key><array>
+        <dict>
+            <key>UTTypeIdentifier</key><string>dev.clipdeck.library-backup</string>
+            <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+            <key>UTTypeDescription</key><string>小贴完整备份</string>
+            <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>xiaotiebackup</string></array></dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>dev.clipdeck.clip-identifiers</string>
+            <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+            <key>UTTypeDescription</key><string>小贴卡片选择</string>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>dev.clipdeck.board-identifier</string>
+            <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+            <key>UTTypeDescription</key><string>小贴分类</string>
+        </dict>
+    </array>
+</dict></plist>
