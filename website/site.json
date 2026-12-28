@@ -35,7 +35,9 @@
     "overseasBrand": "Luxbit Labs",
     "overseasBrandURL": "https://luxbitlabs.com/",
     "overseasEmail": "support@luxbitlabs.com",
-    "directDownloadURL": ""
+    "directDownloadURL": "https://hk.jisuibenxin.com/xiaotie/downloads/Pastelet-0.8.0.dmg",
+    "directVersion": "0.8.0",
+    "directSha256": "572aaf5538a6dde7fc27ab7f066d300209ebd844884ae2c2312dd9dc1d3bf126"
   },
   "hosting": {
     "layout": "single",

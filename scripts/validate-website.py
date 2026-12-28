@@ -44,6 +44,7 @@ for (site,key),page in pages.items():
   if url.scheme in ['https','http']:
    if url.hostname in ['beian.miit.gov.cn','beian.mps.gov.cn']:continue
    if href==config['product'].get('appStoreURL') and config['product']['status']=='released':continue
+   if href==config['product'].get('directDownloadURL') and config['product'].get('directDownloadURL'):continue
    if href in [project['url'] for project in config.get('externalProjects',[])]:continue
    assert url.scheme=='https' and url.hostname in hosts,('Unexpected external request',href)
    target_site=hosts[url.hostname]

@@ -88,10 +88,14 @@ class Pages:
         names='、'.join(['小贴']+[project['name'] for project in external_projects])
         return self.frame('即随本心 · 春风不语的小作品',f'春风不语的个人作品集。顺着本心，做些喜欢的东西。作品包括{names}。',content)
     def product_home(self):
+        direct_url = product.get('directDownloadURL', '')
+        direct_ver = product.get('directVersion', '0.8.0')
         if product['status']=='released':
-            action=f'<a class="button" href="{E(product["appStoreURL"])}" rel="noopener noreferrer">在 App Store 获取 ↗</a>'
-            status='已在 App Store 上架'
-            launch='免费下载，试用与购买在 App 内完成。'
+            direct_btn = f'<a class="button" href="{E(direct_url)}" rel="noopener noreferrer">下载官网版 v{E(direct_ver)}（支持直贴）↓</a>' if direct_url else ''
+            store_btn = f'<a class="button secondary" href="{E(product["appStoreURL"])}" target="_blank" rel="noopener noreferrer">Mac App Store 获取 ↗</a>'
+            action = direct_btn + store_btn
+            status='官网版与 Mac App Store 均已发布'
+            launch='官网版支持回车直接粘贴（7 天试用 + 兑换码买断）；商店版 14 天试用（Apple 内购）。Apple 芯片与 Intel 通用。'
         else:
             action='<a class="button" href="#pricing">了解试用与买断 <span aria-hidden="true">↓</span></a>'
             status='App Store 版本准备中'
