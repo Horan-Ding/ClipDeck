@@ -54,7 +54,7 @@ enum RichTextContent {
         }
         let result = PastePayload(items: [values])
         guard result.byteCount <= ClipboardCapture.maxBytes else {
-            throw NSError(domain: "ClipDeck", code: 2, userInfo: [NSLocalizedDescriptionKey: "内容超过 30 MB，未保存修改。"])
+            throw NSError(domain: "ClipDeck", code: 2, userInfo: [NSLocalizedDescriptionKey: L10n.tr("内容超过 30 MB，未保存修改。")])
         }
         return result
     }

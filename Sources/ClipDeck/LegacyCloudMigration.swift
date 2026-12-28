@@ -86,7 +86,7 @@ import CloudKit
             legacy.viewContext.reset()
             for store in legacy.persistentStoreCoordinator.persistentStores { try? legacy.persistentStoreCoordinator.remove(store) }
         }
-        progress("正在迁移旧版 iCloud 资料…本机记录仍可使用")
+        progress(L10n.tr("正在迁移旧版 iCloud 资料…本机记录仍可使用"))
         var opened = false, openingError: Error?
         legacy.loadPersistentStores { _, error in
             Task { @MainActor in opened = true; openingError = error }

@@ -8,7 +8,7 @@ final class ClipStore {
     private(set) var clips: [Clip] = []
     private(set) var boards: [Pinboard] = []
     private(set) var ready = false
-    private(set) var syncStatus = "正在打开资料库…"
+    private(set) var syncStatus = L10n.tr("正在打开资料库…")
     var errorMessage: String?
     private(set) var undoActionName: String?
     private(set) var redoActionName: String?
@@ -57,8 +57,8 @@ final class ClipStore {
                 root = folder
                 description.url = folder.appendingPathComponent("Clips.sqlite")
             } catch {
-                errorMessage = "无法备份或打开本地资料库：\(error.localizedDescription)"
-                syncStatus = "资料库备份未完成，原资料已保留"
+                errorMessage = L10n.fmt("无法备份或打开本地资料库：%@", error.localizedDescription)
+                syncStatus = L10n.tr("资料库备份未完成，原资料已保留")
                 return
             }
         }
@@ -73,8 +73,8 @@ final class ClipStore {
             Task { @MainActor in
                 guard let self, !self.closed else { return }
                 if let error {
-                    self.errorMessage = "资料库打开失败：\(error.localizedDescription)"
-                    self.syncStatus = "资料库不可用"
+                    self.errorMessage = L10n.fmt("资料库打开失败：%@", error.localizedDescription)
+                    self.syncStatus = L10n.tr("资料库不可用")
                     return
                 }
                 do {
@@ -90,7 +90,7 @@ final class ClipStore {
                             self.ready = true
                             self.reload()
                             self.errorMessage = error.localizedDescription
-                            self.syncStatus = "同步环境迁移未完成 · 本机资料保留"
+                            self.syncStatus = L10n.tr("同步环境迁移未完成 · 本机资料保留")
                             return
                         }
                     }
@@ -105,11 +105,11 @@ final class ClipStore {
                         self.syncCoordinator?.start()
                         if self.syncPanelVisible { self.syncCoordinator?.setVisible(true) }
                     } else {
-                        self.syncStatus = demo ? "演示资料 · 不读取剪贴板" : self.cloudConfigured ? "仅本机 · 未启用 iCloud 同步" : "仅本机 · iCloud 尚未配置"
+                        self.syncStatus = L10n.tr(demo ? "演示资料 · 不读取剪贴板" : self.cloudConfigured ? "仅本机 · 未启用 iCloud 同步" : "仅本机 · iCloud 尚未配置")
                     }
                 } catch {
-                    self.errorMessage = "同步队列打开失败：\(error.localizedDescription)"
-                    self.syncStatus = "资料库不可用"
+                    self.errorMessage = L10n.fmt("同步队列打开失败：%@", error.localizedDescription)
+                    self.syncStatus = L10n.tr("资料库不可用")
                 }
             }
         }
@@ -192,7 +192,7 @@ final class ClipStore {
                          colorIndex: object.value(forKey: "colorIndex") as? Int ?? 0,
                          createdAt: object.value(forKey: "createdAt") as? Date ?? .distantPast)
             }
-        } catch { errorMessage = "读取失败：\(error.localizedDescription)" }
+        } catch { errorMessage = L10n.fmt("读取失败：%@", error.localizedDescription) }
     }
 
     @discardableResult
@@ -204,7 +204,7 @@ final class ClipStore {
         let fingerprint = capture.payload.fingerprint
         if !userInitiated, let existing = clips.first(where: { !$0.manual && $0.fingerprint == fingerprint }), let object = objects[existing.id] {
             object.setValue(date, forKey: "lastCopiedAt")
-            return save(undoAction: userInitiated ? "新建内容" : nil) ? existing.id : nil
+            return save(undoAction: userInitiated ? L10n.tr("新建内容") : nil) ? existing.id : nil
         }
         do {
             let payload = try JSONEncoder().encode(capture.payload)
@@ -215,12 +215,12 @@ final class ClipStore {
                 "payload": payload, "sourceName": capture.sourceName, "sourceBundleID": capture.sourceBundleID,
                 "createdAt": date, "lastCopiedAt": date, "byteCount": capture.payload.byteCount,
                 "imageWidth": capture.imageWidth, "imageHeight": capture.imageHeight, "pinned": false, "boardIDs": "",
-                "deviceName": Host.current().localizedName ?? "这台 Mac", "label": String(label.prefix(120)), "manual": userInitiated
+                "deviceName": Host.current().localizedName ?? L10n.tr("这台 Mac"), "label": String(label.prefix(120)), "manual": userInitiated
             ]
             object.setValuesForKeys(values)
             object.setValue(capture.thumbnail, forKey: "thumbnail")
-            return save(undoAction: userInitiated ? "新建内容" : nil) ? id : nil
-        } catch { errorMessage = "保存失败：\(error.localizedDescription)"; return nil }
+            return save(undoAction: userInitiated ? L10n.tr("新建内容") : nil) ? id : nil
+        } catch { errorMessage = L10n.fmt("保存失败：%@", error.localizedDescription); return nil }
     }
 
     /// Reusing a saved card updates recency without recreating it or changing its contents.
@@ -266,7 +266,7 @@ final class ClipStore {
     func payload(for clip: Clip) -> PastePayload? {
         guard let data = objects[clip.id]?.value(forKey: "payload") as? Data else { return nil }
         do { return try JSONDecoder().decode(PastePayload.self, from: data) }
-        catch { errorMessage = "内容读取失败：\(error.localizedDescription)"; return nil }
+        catch { errorMessage = L10n.fmt("内容读取失败：%@", error.localizedDescription); return nil }
     }
 
     func togglePin(_ clip: Clip) {
@@ -276,7 +276,7 @@ final class ClipStore {
     func setPinned(_ clips: [Clip], pinned: Bool) {
         guard requirePaidAccess() else { return }
         for clip in clips { for object in matchingObjects(clip) { object.setValue(pinned, forKey: "pinned") } }
-        save(undoAction: pinned ? "收藏内容" : "取消收藏")
+        save(undoAction: L10n.tr(pinned ? "收藏内容" : "取消收藏"))
     }
 
     func toggleBoard(_ clip: Clip, boardID: String) {
@@ -298,7 +298,7 @@ final class ClipStore {
                 object.setValue(try? JSONEncoder().encode(order), forKey: "boardOrder")
             }
         }
-        save(undoAction: included ? "加入分类" : "移出分类")
+        save(undoAction: L10n.tr(included ? "加入分类" : "移出分类"))
     }
 
     @discardableResult
@@ -310,7 +310,7 @@ final class ClipStore {
         let id = UUID().uuidString
         object.setValuesForKeys(["id": id, "name": String(trimmed.prefix(40)), "colorIndex": boards.count % 6,
                                 "createdAt": Date.now, "sortIndex": boards.count])
-        return save(undoAction: "新建分类") ? id : nil
+        return save(undoAction: L10n.tr("新建分类")) ? id : nil
     }
 
     func updateBoard(_ board: Pinboard, name: String? = nil, colorIndex: Int? = nil) {
@@ -326,7 +326,7 @@ final class ClipStore {
                 }
                 if let colorIndex { object.setValue(max(0, min(5, colorIndex)), forKey: "colorIndex") }
             }
-            save(undoAction: name != nil ? "重命名分类" : "更改分类颜色")
+            save(undoAction: L10n.tr(name != nil ? "重命名分类" : "更改分类颜色"))
         } catch { errorMessage = error.localizedDescription }
     }
 
@@ -358,7 +358,7 @@ final class ClipStore {
             for (index, id) in ids.enumerated() {
                 fetched.first { $0.value(forKey: "id") as? String == id }?.setValue(index, forKey: "sortIndex")
             }
-            save(undoAction: "调整分类顺序")
+            save(undoAction: L10n.tr("调整分类顺序"))
         } catch { errorMessage = error.localizedDescription }
     }
 
@@ -374,7 +374,7 @@ final class ClipStore {
             (!(object.value(forKey: "manual") as? Bool ?? false) && hashes.contains(object.value(forKey: "fingerprint") as? String ?? "")) {
             container.viewContext.delete(object)
         }
-        save(undoAction: "删除内容")
+        save(undoAction: L10n.tr("删除内容"))
     }
 
     func removeBoard(_ board: Pinboard, includingContents: Bool = false) {
@@ -390,13 +390,13 @@ final class ClipStore {
                 var ids = Set((object.value(forKey: "boardIDs") as? String ?? "").split(separator: ",").map(String.init))
                 if ids.remove(board.id) != nil { object.setValue(ids.sorted().joined(separator: ","), forKey: "boardIDs") }
             }
-            save(undoAction: "删除分类")
+            save(undoAction: L10n.tr("删除分类"))
         } catch { errorMessage = error.localizedDescription }
     }
 
     /// Privacy deletion bypasses undo and includes records hidden by duplicate folding.
     @discardableResult func eraseLibrary() -> Bool {
-        guard ready else { errorMessage = "资料库尚未就绪，请稍后重试。"; return false }
+        guard ready else { errorMessage = L10n.tr("资料库尚未就绪，请稍后重试。"); return false }
         do {
             for entity in ["StoredClip", "StoredBoard"] {
                 let request = NSFetchRequest<NSManagedObject>(entityName: entity)
@@ -411,14 +411,14 @@ final class ClipStore {
             for backups in [libraryBackupDirectory, cloudEnvironmentBackupDirectory].compactMap({ $0 }) where FileManager.default.fileExists(atPath: backups.path) {
                 do { try FileManager.default.removeItem(at: backups) }
                 catch {
-                    errorMessage = "当前记录已删除，但自动备份未能清除。请在备份设置中打开相应目录并手动删除。"
+                    errorMessage = L10n.tr("当前记录已删除，但自动备份未能清除。请在备份设置中打开相应目录并手动删除。")
                     return false
                 }
             }
             return true
         } catch {
             container.viewContext.rollback(); reload()
-            errorMessage = "全部删除失败：\(error.localizedDescription)"
+            errorMessage = L10n.fmt("全部删除失败：%@", error.localizedDescription)
             return false
         }
     }
@@ -480,7 +480,7 @@ final class ClipStore {
             return true
         } catch {
             container.viewContext.rollback()
-            errorMessage = "保存失败：\(error.localizedDescription)"
+            errorMessage = L10n.fmt("保存失败：%@", error.localizedDescription)
             reload()
             return false
         }
@@ -496,14 +496,14 @@ final class ClipStore {
     }
 
     @discardableResult func undo() -> Bool {
-        guard paidFeatureAccess() || ["删除内容", "删除分类"].contains(undoHistory.last?.name ?? "") else { _ = requirePaidAccess(); return false }
+        guard paidFeatureAccess() || [L10n.tr("删除内容"), L10n.tr("删除分类")].contains(undoHistory.last?.name ?? "") else { _ = requirePaidAccess(); return false }
         guard let entry = undoHistory.last, applyHistory(entry, undoing: true) else { return false }
         undoHistory.removeLast(); redoHistory.append(entry); updateHistoryNames()
         return true
     }
 
     @discardableResult func redo() -> Bool {
-        guard paidFeatureAccess() || ["删除内容", "删除分类"].contains(redoHistory.last?.name ?? "") else { _ = requirePaidAccess(); return false }
+        guard paidFeatureAccess() || [L10n.tr("删除内容"), L10n.tr("删除分类")].contains(redoHistory.last?.name ?? "") else { _ = requirePaidAccess(); return false }
         guard let entry = redoHistory.last, applyHistory(entry, undoing: false) else { return false }
         redoHistory.removeLast(); undoHistory.append(entry); updateHistoryNames()
         return true
@@ -518,7 +518,7 @@ final class ClipStore {
                 let values = undoing ? change.before : change.after
                 if let values {
                     guard existing != nil || change.complete else {
-                        throw NSError(domain: "ClipDeck", code: 1, userInfo: [NSLocalizedDescriptionKey: "内容已在其他位置删除，无法撤销这次修改。"])
+                        throw NSError(domain: "ClipDeck", code: 1, userInfo: [NSLocalizedDescriptionKey: L10n.tr("内容已在其他位置删除，无法撤销这次修改。")])
                     }
                     let object = existing ?? NSEntityDescription.insertNewObject(forEntityName: change.entity, into: container.viewContext)
                     object.setValuesForKeys(values)
@@ -535,7 +535,7 @@ final class ClipStore {
     @discardableResult func rename(_ clip: Clip, label: String) -> Bool {
         guard requirePaidAccess() else { return false }
         objects[clip.id]?.setValue(String(label.trimmingCharacters(in: .whitespacesAndNewlines).prefix(120)), forKey: "label")
-        return save(undoAction: "重命名内容")
+        return save(undoAction: L10n.tr("重命名内容"))
     }
 
     @discardableResult func replace(_ clip: Clip, with capture: CapturedClip, label: String? = nil) -> Bool {
@@ -549,7 +549,7 @@ final class ClipStore {
             object.setValue(capture.thumbnail, forKey: "thumbnail")
             if let label { object.setValue(String(label.prefix(120)), forKey: "label") }
             object.setValue(nil, forKey: "textRegions")
-            return save(undoAction: "编辑内容")
+            return save(undoAction: L10n.tr("编辑内容"))
         } catch { errorMessage = error.localizedDescription; return false }
     }
 
@@ -573,7 +573,7 @@ final class ClipStore {
             var order = clip.boardOrder; order[boardID] = index
             objects[clip.id]?.setValue(try? JSONEncoder().encode(order), forKey: "boardOrder")
         }
-        save(undoAction: "调整内容顺序")
+        save(undoAction: L10n.tr("调整内容顺序"))
     }
 
     func setRecognizedText(_ clipID: String, fingerprint: String, result: [ImageTextRegion]?) {
@@ -726,7 +726,7 @@ extension ClipStore {
             libraryTransferNotice = LibraryTransferError.settingsPending.localizedDescription
             throw LibraryTransferError.settingsPending
         }
-        libraryTransferNotice = "已导入 \(archive.clipCount) 条记录、\(archive.boardCount) 个分类；导入前备份已保留。"
+        libraryTransferNotice = L10n.fmt("已导入 %lld 条记录、%lld 个分类；导入前备份已保留。", archive.clipCount, archive.boardCount)
         return LibraryImportReceipt(backupURL: backupURL, clipCount: archive.clipCount, boardCount: archive.boardCount)
     }
 
@@ -738,7 +738,7 @@ extension ClipStore {
             try syncJournal?.setControl(Self.pendingSettingsKey, nil)
             try container.viewContext.save()
         } catch { container.viewContext.rollback(); throw error }
-        libraryTransferNotice = "已完成上次导入的设置恢复；导入前备份已保留。"
+        libraryTransferNotice = L10n.tr("已完成上次导入的设置恢复；导入前备份已保留。")
         NotificationCenter.default.post(name: .librarySettingsImported, object: self)
     }
 }

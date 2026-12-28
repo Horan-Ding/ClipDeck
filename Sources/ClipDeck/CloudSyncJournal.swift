@@ -211,7 +211,7 @@ import CloudKit
                     copy.setValue(UUID().uuidString, forKey: "id")
                     if identity.entity == "StoredClip" {
                         copy.setValue(true, forKey: "manual")
-                        copy.setValue(String(((copy.value(forKey: "label") as? String ?? "") + "（迁移保留）").prefix(120)), forKey: "label")
+                        copy.setValue(String(((copy.value(forKey: "label") as? String ?? "") + L10n.tr("（迁移保留）")).prefix(120)), forKey: "label")
                     }
                 }
                 context.delete(object)

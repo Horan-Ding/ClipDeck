@@ -1,4 +1,5 @@
 'use strict';
+const isEnglish = (document.documentElement.lang || '').toLowerCase().startsWith('en');
 for (const group of document.querySelectorAll('[data-demo-tabs]')) {
   const tabs = [...group.querySelectorAll('[role="tab"]')];
   const panel = group.querySelector('[role="tabpanel"]');
@@ -12,7 +13,9 @@ for (const group of document.querySelectorAll('[data-demo-tabs]')) {
     }
     panel.setAttribute('aria-labelledby', tab.id);
     const count = group.querySelectorAll('[data-demo-kind]:not([hidden])').length;
-    group.querySelector('[data-demo-count]').textContent = `${count} 条演示内容`;
+    group.querySelector('[data-demo-count]').textContent = isEnglish
+      ? `${count} sample ${count === 1 ? 'item' : 'items'}`
+      : `${count} 条演示内容`;
   };
   for (const tab of tabs) {
     tab.addEventListener('click', () => activate(tab));
@@ -35,9 +38,9 @@ for (const button of document.querySelectorAll('[data-copy-email]')) {
     try {
       if (!navigator.clipboard) throw new Error('clipboard unavailable');
       await navigator.clipboard.writeText(email);
-      status.textContent = '邮箱已复制';
+      status.textContent = isEnglish ? 'Email copied' : '邮箱已复制';
     } catch {
-      status.textContent = `请复制邮箱：${email}`;
+      status.textContent = isEnglish ? `Copy email: ${email}` : `请复制邮箱：${email}`;
     }
   });
 }

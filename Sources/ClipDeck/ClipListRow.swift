@@ -16,8 +16,8 @@ struct ClipListRow: View {
 
     private var title: String {
         if !clip.label.isEmpty { return clip.label }
-        if clip.kind == .image { return "图片 · \(clip.imageWidth) × \(clip.imageHeight)" }
-        if clip.kind == .file { return URL(string: clip.text)?.lastPathComponent ?? "文件" }
+        if clip.kind == .image { return L10n.fmt("图片 · %lld × %lld", clip.imageWidth, clip.imageHeight) }
+        if clip.kind == .file { return URL(string: clip.text)?.lastPathComponent ?? L10n.tr("文件") }
         return String((listPreview ?? clip.text).split(whereSeparator: \.isNewline).first ?? Substring(clip.kind.title))
     }
 

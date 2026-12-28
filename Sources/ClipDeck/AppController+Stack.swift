@@ -15,7 +15,7 @@ extension AppController {
         if stackWindow == nil {
             let window = PasteStackPanel(contentRect: .zero, styleMask: [.titled, .closable, .nonactivatingPanel],
                                         backing: .buffered, defer: false)
-            window.title = "粘贴栈"; window.titleVisibility = .hidden
+            window.title = L10n.tr("粘贴栈"); window.titleVisibility = .hidden
             window.titlebarAppearsTransparent = true
             window.level = .floating; window.isFloatingPanel = true
             window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]

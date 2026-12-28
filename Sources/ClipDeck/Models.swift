@@ -6,11 +6,11 @@ enum ClipKind: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .text: "文本"
-        case .image: "图片"
-        case .link: "链接"
-        case .file: "文件"
-        case .color: "颜色"
+        case .text: L10n.tr("文本")
+        case .image: L10n.tr("图片")
+        case .link: L10n.tr("链接")
+        case .file: L10n.tr("文件")
+        case .color: L10n.tr("颜色")
         }
     }
 
@@ -88,8 +88,8 @@ struct Clip: Identifiable {
     var footnote: String {
         switch kind {
         case .image: "\(imageWidth) × \(imageHeight)"
-        case .text: "\(text.count) 个字符"
-        case .file: "文件引用 · \(ByteCountFormatter.string(fromByteCount: Int64(byteCount), countStyle: .file))"
+        case .text: L10n.fmt("%lld 个字符", text.count)
+        case .file: L10n.fmt("文件引用 · %@", ByteCountFormatter.string(fromByteCount: Int64(byteCount), countStyle: .file))
         default: sourceName
         }
     }

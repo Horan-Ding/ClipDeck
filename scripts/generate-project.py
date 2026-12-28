@@ -27,14 +27,21 @@ for filename in configs:
 add("icon", 'isa = PBXFileReference; lastKnownFileType = image.icns; path = Assets/AppIcon.icns; sourceTree = "<group>";')
 add("iconBuild", f'isa = PBXBuildFile; fileRef = {ref("icon")};')
 add("privacyBuild", f'isa = PBXBuildFile; fileRef = {ref("config:PrivacyInfo.xcprivacy")};')
+add("l10n:en:Localizable", 'isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Resources/en.lproj/Localizable.strings; sourceTree = "<group>";')
+add("l10n:en:InfoPlist", 'isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Resources/en.lproj/InfoPlist.strings; sourceTree = "<group>";')
+add("l10n:zh:InfoPlist", 'isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "Resources/zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>";')
+add("l10nGroup:Localizable", f'isa = PBXVariantGroup; children = ({ref("l10n:en:Localizable")},); name = Localizable.strings; sourceTree = "<group>";')
+add("l10nGroup:InfoPlist", f'isa = PBXVariantGroup; children = ({ref("l10n:en:InfoPlist")}, {ref("l10n:zh:InfoPlist")},); name = InfoPlist.strings; sourceTree = "<group>";')
+add("l10nBuild:Localizable", f'isa = PBXBuildFile; fileRef = {ref("l10nGroup:Localizable")};')
+add("l10nBuild:InfoPlist", f'isa = PBXBuildFile; fileRef = {ref("l10nGroup:InfoPlist")};')
 add("product", 'isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "小贴.app"; sourceTree = BUILT_PRODUCTS_DIR;')
 add("sourceGroup", f'isa = PBXGroup; children = ({", ".join(ref("file:" + p.name) for p in sources)},); path = Sources/ClipDeck; sourceTree = "<group>";')
 add("configGroup", f'isa = PBXGroup; children = ({", ".join(ref("config:" + p) for p in configs)},); path = Configuration; sourceTree = "<group>";')
 add("products", f'isa = PBXGroup; children = ({ref("product")}, {ref("commerceTestProduct")},); name = Products; sourceTree = "<group>";')
-add("rootGroup", f'isa = PBXGroup; children = ({ref("sourceGroup")}, {ref("configGroup")}, {ref("products")}, {ref("commerceTestSource")}, {ref("icon")},); sourceTree = "<group>";')
+add("rootGroup", f'isa = PBXGroup; children = ({ref("sourceGroup")}, {ref("configGroup")}, {ref("products")}, {ref("commerceTestSource")}, {ref("icon")}, {ref("l10nGroup:Localizable")}, {ref("l10nGroup:InfoPlist")},); sourceTree = "<group>";')
 add("sources", f'isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ({", ".join(ref("build:" + p.name) for p in sources)},); runOnlyForDeploymentPostprocessing = 0;')
 add("frameworks", 'isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;')
-add("resources", f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({ref("iconBuild")}, {ref("privacyBuild")},); runOnlyForDeploymentPostprocessing = 0;')
+add("resources", f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({ref("iconBuild")}, {ref("privacyBuild")}, {ref("l10nBuild:Localizable")}, {ref("l10nBuild:InfoPlist")},); runOnlyForDeploymentPostprocessing = 0;')
 for scope in ["project", "target"]:
     for name in ["Debug", "Release", "SandboxCandidate", "SandboxCloudCandidate", "SandboxProductionCandidate", "CommerceCandidate", "AppStore"]:
         settings = 'CLANG_ENABLE_MODULES = YES; SDKROOT = macosx;'

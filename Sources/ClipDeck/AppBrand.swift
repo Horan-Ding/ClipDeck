@@ -1,7 +1,7 @@
 enum AppBrand {
     #if SANDBOX_CANDIDATE
-    static let name = "小贴沙盒验证"
+    static var name: String { L10n.tr("小贴沙盒验证") }
     #else
-    static let name = "小贴"
+    static var name: String { L10n.tr("小贴") }
     #endif
 }

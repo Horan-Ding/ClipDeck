@@ -24,14 +24,14 @@ import Security
 
         var errorDescription: String? {
             switch self {
-            case .configuration: "当前版本未配置授权服务。"
-            case .keychain: "无法保存试用状态。请检查钥匙串，或恢复已购授权。"
-            case .account: "请在系统设置登录 iCloud，确认账号后重试。"
-            case .rejected("invalid_code"): "兑换码无效，请核对后重试。"
-            case .rejected("bound_to_another_account"): "该兑换码已绑定到另一个 iCloud 账号。"
-            case .rejected("revoked"): "该兑换码已撤销。"
-            case .rejected("identity_unverified"): "Apple 暂时无法验证 iCloud 账号，请重试。"
-            case .rejected: "暂时无法检查授权，请稍后重试。"
+            case .configuration: L10n.tr("当前版本未配置授权服务。")
+            case .keychain: L10n.tr("无法保存试用状态。请检查钥匙串，或恢复已购授权。")
+            case .account: L10n.tr("请在系统设置登录 iCloud，确认账号后重试。")
+            case .rejected("invalid_code"): L10n.tr("兑换码无效，请核对后重试。")
+            case .rejected("bound_to_another_account"): L10n.tr("该兑换码已绑定到另一个 iCloud 账号。")
+            case .rejected("revoked"): L10n.tr("该兑换码已撤销。")
+            case .rejected("identity_unverified"): L10n.tr("Apple 暂时无法验证 iCloud 账号，请重试。")
+            case .rejected: L10n.tr("暂时无法检查授权，请稍后重试。")
             }
         }
     }

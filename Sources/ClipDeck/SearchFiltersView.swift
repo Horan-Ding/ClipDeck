@@ -25,7 +25,7 @@ struct SearchFiltersView: View {
                 ForEach(controller.sourceDevices, id: \.self) { Text($0).tag($0) }
             }
             HStack {
-                Text("\(controller.visibleClips.count) 项结果").font(.caption).foregroundStyle(.secondary)
+                Text(L10n.fmt("%lld 项结果", controller.visibleClips.count)).font(.caption).foregroundStyle(.secondary)
                 Spacer()
                 Button("完成") { controller.showSearchFilters = false; controller.focusSearch(false) }
             }

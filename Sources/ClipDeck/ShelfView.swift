@@ -84,7 +84,7 @@ struct ShelfView: View {
             Spacer(minLength: 6)
             if controller.commerce.enabled {
                 Button { controller.openPurchase() } label: {
-                    Text(controller.commerce.state == .purchased ? "已解锁" : controller.commerce.statusText)
+                    Text(controller.commerce.state == .purchased ? L10n.tr("已解锁") : controller.commerce.statusText)
                         .font(.system(size: 10, weight: .medium)).lineLimit(1)
                 }.help("试用与购买").accessibilityIdentifier("commerce.shelfStatus")
             }
@@ -127,9 +127,9 @@ struct ShelfView: View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal) {
                 HStack(spacing: 5) {
-                    filterButton("历史", symbol: "clock", filter: .history)
-                    filterButton("收藏", symbol: "pin", filter: .favorites)
-                    filterButton("图片", symbol: "photo", filter: .images)
+                    filterButton(L10n.tr("历史"), symbol: "clock", filter: .history)
+                    filterButton(L10n.tr("收藏"), symbol: "pin", filter: .favorites)
+                    filterButton(L10n.tr("图片"), symbol: "photo", filter: .images)
                     ForEach(controller.store.boards) { board in boardButton(board) }
                     Button { if controller.requirePaidFeature() { creatingBoard = true } } label: { Image(systemName: "plus").frame(width: 24, height: 25) }
                         .help("新建分类 · ⇧⌘N").accessibilityLabel("新建分类")
@@ -149,11 +149,11 @@ struct ShelfView: View {
             Spacer(minLength: 4)
             if !controller.shelfAppearance.position.isSide {
                 let arrows = controller.shelfAppearance.usesVerticalNavigation ? "↑ ↓" : "← →"
-                Text("\(arrows) 选择  ·  ↩ 复制  ·  esc 收起")
+                Text(L10n.fmt("%@ 选择  ·  ↩ 复制  ·  esc 收起", arrows))
                     .foregroundStyle(.tertiary)
                 Spacer(minLength: 4)
             }
-            Text(controller.selectedClips.count > 1 ? "已选 \(controller.selectedClips.count) 项" : "\(controller.visibleClips.count) 项")
+            Text(controller.selectedClips.count > 1 ? L10n.fmt("已选 %lld 项", controller.selectedClips.count) : L10n.fmt("%lld 项", controller.visibleClips.count))
         }.font(.system(size: 10)).foregroundStyle(.secondary).padding(.horizontal, 18)
     }
 
@@ -167,7 +167,7 @@ struct ShelfView: View {
             .background(controller.filter == filter ? ShelfPalette.accent.opacity(0.11) : .clear, in: Capsule())
         }
         .id(filter)
-        .accessibilityValue(controller.filter == filter ? "当前分类" : "")
+        .accessibilityValue(controller.filter == filter ? L10n.tr("当前分类") : "")
     }
 
     private func boardButton(_ board: Pinboard) -> some View {
@@ -185,7 +185,7 @@ struct ShelfView: View {
                     ForEach(Array(["粉色", "橙色", "绿色", "蓝色", "紫色", "青色"].enumerated()), id: \.offset) { index, name in
                         Button {
                             controller.store.updateBoard(board, colorIndex: index)
-                        } label: { Label(name, systemImage: board.colorIndex == index ? "checkmark.circle.fill" : "circle.fill") }
+                        } label: { Label(L10n.tr(name), systemImage: board.colorIndex == index ? "checkmark.circle.fill" : "circle.fill") }
                     }
                 }
                 Button("向左移动") { controller.store.moveBoard(board, direction: -1) }
@@ -273,7 +273,7 @@ struct ShelfView: View {
         let multiple = selected.count > 1
         Button("复制并收起") { controller.copySelectionAndDismiss([clip]) }
             .disabled(multiple)
-        Button(multiple ? "复制 \(selected.count) 项" : "复制") { controller.copySelection(selected) }
+        Button(multiple ? L10n.fmt("复制 %lld 项", selected.count) : L10n.tr("复制")) { controller.copySelection(selected) }
         if !clip.text.isEmpty {
             Button("复制为纯文本") { controller.copySelection(selected, plainText: true) }
             Button("复制纯文本并收起") { controller.copySelectionAndDismiss([clip], plainText: true) }.disabled(multiple)
@@ -287,7 +287,7 @@ struct ShelfView: View {
             Button("复制图片文字") { controller.copyImageText(clip) }.disabled(clip.recognizedText.isEmpty || multiple)
         }
         Divider()
-        Button(selected.allSatisfy(\.pinned) ? "取消收藏" : "收藏") {
+        Button(L10n.tr(selected.allSatisfy(\.pinned) ? "取消收藏" : "收藏")) {
             controller.store.setPinned(selected, pinned: !selected.allSatisfy(\.pinned))
         }
         if !controller.store.boards.isEmpty {
@@ -304,7 +304,7 @@ struct ShelfView: View {
             }
         }
         Divider()
-        Button(multiple ? "删除 \(selected.count) 项" : "删除", role: .destructive) { controller.deleteSelection(selected) }
+        Button(multiple ? L10n.fmt("删除 %lld 项", selected.count) : L10n.tr("删除"), role: .destructive) { controller.deleteSelection(selected) }
     }
 
     private var emptyState: some View {
@@ -320,12 +320,12 @@ struct ShelfView: View {
     }
 
     private var emptyMessage: (title: String, detail: String) {
-        if !controller.query.isEmpty { return ("没有找到相关内容", "试试内容、应用名称或内容类型。") }
+        if !controller.query.isEmpty { return (L10n.tr("没有找到相关内容"), L10n.tr("试试内容、应用名称或内容类型。")) }
         switch controller.filter {
-        case .history: return ("复制一点灵感，从这里开始", "文字、链接和图片，会自动留在这里。")
-        case .favorites: return ("让常用内容触手可及", "右键一张卡片，选择「收藏」。")
-        case .images: return ("这里会留下你喜欢的画面", "复制一张图片，或把截图复制到剪贴板。")
-        case .board: return ("这个分类还没有内容", "从剪贴板右键卡片，通过「分类」加入这里。")
+        case .history: return (L10n.tr("复制一点灵感，从这里开始"), L10n.tr("文字、链接和图片，会自动留在这里。"))
+        case .favorites: return (L10n.tr("让常用内容触手可及"), L10n.tr("右键一张卡片，选择「收藏」。"))
+        case .images: return (L10n.tr("这里会留下你喜欢的画面"), L10n.tr("复制一张图片，或把截图复制到剪贴板。"))
+        case .board: return (L10n.tr("这个分类还没有内容"), L10n.tr("从剪贴板右键卡片，通过「分类」加入这里。"))
         }
     }
 
@@ -344,9 +344,9 @@ struct ShelfAppearanceControls: View {
                             .background(controller.shelfAppearance.displayMode == mode ? Color(nsColor: .controlBackgroundColor) : .clear,
                                         in: RoundedRectangle(cornerRadius: 6))
                     }
-                    .accessibilityLabel("\(mode.title)视图")
-                    .accessibilityValue(controller.shelfAppearance.displayMode == mode ? "已选中" : "")
-                    .help("\(mode.title)视图")
+                    .accessibilityLabel(L10n.fmt("%@视图", mode.title))
+                    .accessibilityValue(controller.shelfAppearance.displayMode == mode ? L10n.tr("已选中") : "")
+                    .help(L10n.fmt("%@视图", mode.title))
                 }
             }.padding(2).background(.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 8))
             Menu {
@@ -359,7 +359,7 @@ struct ShelfAppearanceControls: View {
             } label: { Image(systemName: controller.shelfAppearance.position.symbol).frame(width: 25, height: 27) }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
             .accessibilityLabel("面板位置").accessibilityValue(controller.shelfAppearance.position.title)
-            .help("面板位置 · \(controller.shelfAppearance.position.title)")
+            .help(L10n.fmt("面板位置 · %@", controller.shelfAppearance.position.title))
             Button { showGlassControls.toggle() } label: {
                 Image(systemName: "circle.lefthalf.filled").frame(width: 25, height: 27)
             }

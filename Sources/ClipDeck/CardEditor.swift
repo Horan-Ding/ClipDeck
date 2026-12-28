@@ -38,9 +38,9 @@ final class CardEditorSession {
         else { manager.addFontTrait(item) }
     }
     @discardableResult func save() -> Bool {
-        guard !text.string.isEmpty else { error = "内容不能为空。"; return false }
+        guard !text.string.isEmpty else { error = L10n.tr("内容不能为空。"); return false }
         if onSave(text, label) { return true }
-        error = "保存失败，修改仍保留在编辑器中。"
+        error = L10n.tr("保存失败，修改仍保留在编辑器中。")
         return false
     }
 }
@@ -91,7 +91,7 @@ struct RichTextEditor: NSViewRepresentable {
         text.isAutomaticDashSubstitutionEnabled = false
         text.textStorage?.setAttributedString(session.text)
         text.delegate = context.coordinator
-        text.setAccessibilityLabel("编辑卡片内容")
+        text.setAccessibilityLabel(L10n.tr("编辑卡片内容"))
         scroll.documentView = text
         session.textView = text
         return scroll
@@ -130,11 +130,11 @@ final class CardEditorWindow: NSWindow, NSWindowDelegate {
         guard let session, session.changed else { completion(true); return }
         guard attachedSheet == nil else { completion(false); return }
         let alert = NSAlert()
-        alert.messageText = "保存更改？"
-        alert.informativeText = "尚未保存的编辑会在关闭后丢失。"
-        alert.addButton(withTitle: "保存")
-        alert.addButton(withTitle: "不保存")
-        alert.addButton(withTitle: "取消")
+        alert.messageText = L10n.tr("保存更改？")
+        alert.informativeText = L10n.tr("尚未保存的编辑会在关闭后丢失。")
+        alert.addButton(withTitle: L10n.tr("保存"))
+        alert.addButton(withTitle: L10n.tr("不保存"))
+        alert.addButton(withTitle: L10n.tr("取消"))
         alert.beginSheetModal(for: self) { [weak session] response in
             if response == .alertFirstButtonReturn { completion(session?.save() == true) }
             else { completion(response == .alertSecondButtonReturn) }

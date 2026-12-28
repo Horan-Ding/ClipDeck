@@ -5,12 +5,12 @@ extension AppController {
     func deleteBoard(_ board: Pinboard) {
         guard let parent = presentationWindow, parent.attachedSheet == nil else { return }
         let alert = NSAlert()
-        alert.messageText = "删除「\(board.name)」？"
+        alert.messageText = L10n.fmt("删除「%@」？", board.name)
         let count = store.clips.filter { $0.boardIDs.contains(board.id) }.count
-        alert.informativeText = "这个分类有 \(count) 项内容。删除后可以使用 ⌘Z 撤销。"
-        alert.addButton(withTitle: "删除分类及内容")
-        alert.addButton(withTitle: "仅删除分类")
-        alert.addButton(withTitle: "取消")
+        alert.informativeText = L10n.fmt("这个分类有 %lld 项内容。删除后可以使用 ⌘Z 撤销。", count)
+        alert.addButton(withTitle: L10n.tr("删除分类及内容"))
+        alert.addButton(withTitle: L10n.tr("仅删除分类"))
+        alert.addButton(withTitle: L10n.tr("取消"))
         alert.alertStyle = .warning
         alert.beginSheetModal(for: parent) { [weak self] response in
             guard let self, response == .alertFirstButtonReturn || response == .alertSecondButtonReturn else { return }
@@ -24,13 +24,13 @@ extension AppController {
         guard let parent = presentationWindow, parent.attachedSheet == nil else { return }
         choose(clip)
         let alert = NSAlert()
-        alert.messageText = "重命名内容"
-        alert.informativeText = "标签会显示在卡片上，也可以用来搜索。"
+        alert.messageText = L10n.tr("重命名内容")
+        alert.informativeText = L10n.tr("标签会显示在卡片上，也可以用来搜索。")
         let field = NSTextField(string: clip.label)
         field.placeholderString = clip.kind.title
         field.frame = NSRect(x: 0, y: 0, width: 300, height: 24)
         alert.accessoryView = field
-        alert.addButton(withTitle: "保存"); alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L10n.tr("保存")); alert.addButton(withTitle: L10n.tr("取消"))
         alert.window.initialFirstResponder = field
         alert.beginSheetModal(for: parent) { [weak self] response in
             guard response == .alertFirstButtonReturn else { return }
@@ -45,10 +45,10 @@ extension AppController {
             return
         }
         if let clip, clip.kind == .image { preview(clip); return }
-        if let clip, clip.kind == .file { flash("文件内容请在原应用中编辑"); return }
+        if let clip, clip.kind == .file { flash(L10n.tr("文件内容请在原应用中编辑")); return }
         let text = clip.flatMap { item in store.payload(for: item).map { RichTextContent.attributed($0, fallback: item.text) } }
             ?? NSAttributedString(string: "", attributes: [.font: NSFont.systemFont(ofSize: 14)])
-        let session = CardEditorSession(title: clip == nil ? "新建文本" : "编辑内容", text: text, label: clip?.label ?? "") { [weak self] text, label in
+        let session = CardEditorSession(title: L10n.tr(clip == nil ? "新建文本" : "编辑内容"), text: text, label: clip?.label ?? "") { [weak self] text, label in
             guard let self else { return false }
             do {
                 let payload = try RichTextContent.payload(text)
@@ -93,7 +93,7 @@ extension AppController {
         guard requirePaidFeature() else { return }
         guard let payload = store.payload(for: clip), let data = ImageTools.imageData(in: payload),
               let image = ImageTools.rotated(data, clockwise: clockwise), let thumbnail = ClipboardCapture.thumbnail(image) else {
-            flash("无法旋转这张图片"); return
+            flash(L10n.tr("无法旋转这张图片")); return
         }
         let updated = CapturedClip(payload: PastePayload(items: [[PasteRepresentation(type: NSPasteboard.PasteboardType.png.rawValue, data: image)]]),
                                    kind: .image, text: "", thumbnail: thumbnail.data, sourceName: clip.sourceName,
@@ -122,12 +122,12 @@ extension AppController {
     }
 
     func copyImageText(_ clip: Clip, to pasteboard: NSPasteboard = .general) {
-        guard !clip.recognizedText.isEmpty else { flash("这张图片没有识别到文字"); return }
+        guard !clip.recognizedText.isEmpty else { flash(L10n.tr("这张图片没有识别到文字")); return }
         pasteboard.clearContents()
-        guard pasteboard.setString(clip.recognizedText, forType: .string) else { flash("无法写入剪贴板"); return }
+        guard pasteboard.setString(clip.recognizedText, forType: .string) else { flash(L10n.tr("无法写入剪贴板")); return }
         acknowledgeOwnClipboardChange(on: pasteboard)
         recordCopiedClips([clip])
-        flash("已复制图片文字")
+        flash(L10n.tr("已复制图片文字"))
     }
 
     func acceptCardDrop(_ providers: [NSItemProvider], before clip: Clip) -> Bool {

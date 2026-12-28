@@ -50,14 +50,14 @@ enum CommerceError: LocalizedError {
     case unavailable, verification, invalidProduct, locked
     var errorDescription: String? {
         switch self {
-        case .unavailable: "暂时无法连接 App Store，请检查网络后重试。"
-        case .verification: "无法验证 Apple 购买凭证，请重试或恢复购买。"
-        case .invalidProduct: "商品暂不可用，请稍后重试。不会因此扣款。"
+        case .unavailable: L10n.tr("暂时无法连接 App Store，请检查网络后重试。")
+        case .verification: L10n.tr("无法验证 Apple 购买凭证，请重试或恢复购买。")
+        case .invalidProduct: L10n.tr("商品暂不可用，请稍后重试。不会因此扣款。")
         case .locked:
             #if DIRECT_LICENSE && DIRECT_DIST && !APP_STORE
-            "请使用兑换码解锁。已有内容仍可查看、复制、导出和删除。"
+            L10n.tr("请使用兑换码解锁。已有内容仍可查看、复制、导出和删除。")
             #else
-            "请先开始 14 天试用或永久解锁。已有内容仍可查看、复制、导出和删除。"
+            L10n.tr("请先开始 14 天试用或永久解锁。已有内容仍可查看、复制、导出和删除。")
             #endif
         }
     }
@@ -162,19 +162,19 @@ enum CommerceState: Equatable {
 
     var statusText: String {
         switch state {
-        case .unrestricted: "自用版本 · 不限时"
-        case .checking: "正在检查购买状态…"
-        case .notStarted: "尚未开始试用"
-        case .trial(let end): "试用剩余 \(max(1, Int(ceil(end.timeIntervalSince(clock.now()) / 86_400)))) 天"
+        case .unrestricted: L10n.tr("自用版本 · 不限时")
+        case .checking: L10n.tr("正在检查购买状态…")
+        case .notStarted: L10n.tr("尚未开始试用")
+        case .trial(let end): L10n.fmt("试用剩余 %lld 天", max(1, Int(ceil(end.timeIntervalSince(clock.now()) / 86_400))))
         case .expired:
             #if DIRECT_LICENSE && DIRECT_DIST && !APP_STORE
-            "7 天试用已结束"
+            L10n.tr("7 天试用已结束")
             #else
-            "14 天试用已结束"
+            L10n.tr("14 天试用已结束")
             #endif
-        case .revoked: "购买已退款或撤销"
-        case .purchased: "已永久解锁"
-        case .unavailable: "购买状态暂时无法验证"
+        case .revoked: L10n.tr("购买已退款或撤销")
+        case .purchased: L10n.tr("已永久解锁")
+        case .unavailable: L10n.tr("购买状态暂时无法验证")
         }
     }
 
@@ -271,10 +271,10 @@ enum CommerceState: Equatable {
             let active = try await direct.verify(code: code)
             guard revision == accountRevision, !Task.isCancelled else { return }
             direct.setVerified(active)
-            if interactive { message = active ? "官网版已激活。" : "当前 iCloud 账号没有有效授权。" }
+            if interactive { message = L10n.tr(active ? "官网版已激活。" : "当前 iCloud 账号没有有效授权。") }
         } catch {
             guard revision == accountRevision, !Task.isCancelled, interactive else { return }
-            message = (error as? DirectLicense.Problem)?.localizedDescription ?? "暂时无法检查授权，请重试。"
+            message = (error as? DirectLicense.Problem)?.localizedDescription ?? L10n.tr("暂时无法检查授权，请重试。")
         }
     }
     #endif
@@ -322,14 +322,14 @@ enum CommerceState: Equatable {
         busy = true; message = nil; defer { busy = false }
         do {
             switch try await client.purchase(product) {
-            case .cancelled: message = "已取消，未解锁新功能。"
-            case .pending: message = "交易等待 Apple 批准，批准后会自动更新；当前尚未解锁。"
+            case .cancelled: message = L10n.tr("已取消，未解锁新功能。")
+            case .pending: message = L10n.tr("交易等待 Apple 批准，批准后会自动更新；当前尚未解锁。")
             case .verified(let value):
                 guard value.product == product else { throw CommerceError.verification }
                 apply(value)
                 await client.finish(value.id)
                 if allowsPaidFeatures {
-                    message = product == .trial ? "14 天试用已开始，不会自动扣费。" : "感谢支持，已永久解锁。"
+                    message = L10n.tr(product == .trial ? "14 天试用已开始，不会自动扣费。" : "感谢支持，已永久解锁。")
                 }
             }
         } catch { message = readable(error) }
@@ -342,7 +342,7 @@ enum CommerceState: Equatable {
             // AppStore.sync can prompt for an account; only called from the user's button.
             try await client.restore()
             await refresh()
-            if state != .unavailable { message = allowsPaidFeatures ? "购买状态已恢复。" : "已检查购买记录，未找到有效解锁或剩余试用。" }
+            if state != .unavailable { message = L10n.tr(allowsPaidFeatures ? "购买状态已恢复。" : "已检查购买记录，未找到有效解锁或剩余试用。") }
         } catch { message = readable(error) }
     }
 

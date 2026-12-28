@@ -48,15 +48,15 @@ struct LibraryTransferView: View {
             Button("取消", role: .cancel) { candidate = nil }
             Button("备份当前资料并导入", role: .destructive) { importArchive(archive) }
         } message: { archive in
-            Text("将导入 \(archive.clipCount) 条记录（含 \(archive.imageCount) 张图片）和 \(archive.boardCount) 个分类，并替换日常设置。当前资料会先自动备份。记录许可与云同步许可不变。")
+            Text(L10n.fmt("将导入 %lld 条记录（含 %lld 张图片）和 %lld 个分类，并替换日常设置。当前资料会先自动备份。记录许可与云同步许可不变。", archive.clipCount, archive.imageCount, archive.boardCount))
         }
     }
 
     private func exportArchive() {
         let panel = NSSavePanel()
-        panel.title = "导出小贴完整备份"
+        panel.title = L10n.tr("导出小贴完整备份")
         panel.allowedContentTypes = [LibraryArchive.contentType]
-        panel.nameFieldStringValue = "小贴备份-" + Date.now.formatted(.iso8601.year().month().day()) + "." + LibraryArchive.fileExtension
+        panel.nameFieldStringValue = L10n.tr("小贴备份-") + Date.now.formatted(.iso8601.year().month().day()) + "." + LibraryArchive.fileExtension
         guard panel.runModal() == .OK, let url = panel.url else { return }
         busy = true; defer { busy = false }
         let access = url.startAccessingSecurityScopedResource()
@@ -64,14 +64,14 @@ struct LibraryTransferView: View {
         do {
             let archive = try controller.store.libraryArchive()
             try archive.write(to: url)
-            message = "已导出 \(archive.clipCount) 条记录和 \(archive.boardCount) 个分类。备份未加密，请妥善保管。"
+            message = L10n.fmt("已导出 %lld 条记录和 %lld 个分类。备份未加密，请妥善保管。", archive.clipCount, archive.boardCount)
         } catch { message = error.localizedDescription }
     }
 
     private func chooseArchive() {
         guard controller.requirePaidFeature() else { return }
         let panel = NSOpenPanel()
-        panel.title = "选择小贴完整备份"
+        panel.title = L10n.tr("选择小贴完整备份")
         panel.allowedContentTypes = [LibraryArchive.contentType]
         panel.allowsMultipleSelection = false
         guard panel.runModal() == .OK, let url = panel.url else { return }

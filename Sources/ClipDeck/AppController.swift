@@ -24,7 +24,7 @@ final class AppController {
     var bindings = KeyboardBindings.defaults
     var isSearching: Bool { !query.isEmpty || !searchScope.isEmpty }
     var paused = false
-    var recordingStatus: String { !commerce.allowsPaidFeatures ? commerce.statusText : !privacy.allowsRecording ? "未启用记录" : paused ? "已暂停记录" : store.syncStatus }
+    var recordingStatus: String { !commerce.allowsPaidFeatures ? commerce.statusText : !privacy.allowsRecording ? L10n.tr("未启用记录") : paused ? L10n.tr("已暂停记录") : store.syncStatus }
     var copyScrollRevision: UInt64 = 0
     var lastCopiedClipID: String?
     var toast: String?
@@ -41,7 +41,7 @@ final class AppController {
         let groups = Dictionary(grouping: store.clips.filter { !$0.sourceBundleID.isEmpty }, by: \.sourceBundleID)
         return groups.map { (id: $0.key, name: $0.value.first?.sourceName ?? $0.key) }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
-    var sourceDevices: [String] { Set(store.clips.map { $0.deviceName.isEmpty ? "这台 Mac" : $0.deviceName }).sorted() }
+    var sourceDevices: [String] { Set(store.clips.map { $0.deviceName.isEmpty ? L10n.tr("这台 Mac") : $0.deviceName }).sorted() }
     var selectedClip: Clip? { visibleClips.first { $0.id == selectedID } ?? visibleClips.first }
     var selectedClips: [Clip] {
         let result = visibleClips.filter { selection.ids.contains($0.id) }
@@ -205,7 +205,7 @@ final class AppController {
             return noErr
           }, 1, &spec, context, &hotkeyHandler)
           guard handlerResult == noErr else {
-              hotkeyStatus = "\(bindings.activate.caption) 注册失败 · 请用菜单栏打开"
+              hotkeyStatus = L10n.fmt("%@ 注册失败 · 请用菜单栏打开", bindings.activate.caption)
               return
           }
         }
@@ -213,11 +213,11 @@ final class AppController {
         let id = EventHotKeyID(signature: 0x434C444B, id: 1)
         let result = RegisterEventHotKey(UInt32(bindings.activate.keyCode), bindings.activate.carbonModifiers, id,
                                         GetApplicationEventTarget(), 0, &hotkey)
-        hotkeyStatus = bindings.activate.caption + (result == noErr ? "" : " 已被占用 · 请用菜单栏打开")
+        hotkeyStatus = bindings.activate.caption + (result == noErr ? "" : L10n.tr(" 已被占用 · 请用菜单栏打开"))
         diagnostic("hotkey-registration=\(result)")
         let stackResult = RegisterEventHotKey(UInt32(bindings.stack.keyCode), bindings.stack.carbonModifiers, EventHotKeyID(signature: 0x434C444B, id: 2),
                                              GetApplicationEventTarget(), 0, &stackHotkey)
-        stackHotkeyStatus = bindings.stack.caption + (stackResult == noErr ? "" : " 已被占用 · 请用菜单栏打开")
+        stackHotkeyStatus = bindings.stack.caption + (stackResult == noErr ? "" : L10n.tr(" 已被占用 · 请用菜单栏打开"))
         diagnostic("stack-hotkey-registration=\(stackResult)")
     }
 
@@ -256,7 +256,7 @@ final class AppController {
         if let capture = ClipboardCapture.read(pasteboard, source: source), let id = store.insert(capture) {
             if capture.kind == .image { scheduleRecognition() }
             if pasteStack.isActive, let clip = store.clips.first(where: { $0.id == id }),
-               !pasteStack.append(clip, payload: capture.payload) { flash("粘贴栈已满，新内容仍保存在历史中") }
+               !pasteStack.append(clip, payload: capture.payload) { flash(L10n.tr("粘贴栈已满，新内容仍保存在历史中")) }
         }
         let days = UserDefaults.standard.integer(forKey: "retentionDays")
         if days > 0 && Date.now.timeIntervalSince(lastPurge) > 3_600 {
@@ -325,7 +325,7 @@ final class AppController {
         focusSearch(false)
         if panel == nil {
             let window = ShelfPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-            window.title = "\(AppBrand.name) 剪贴板"
+            window.title = L10n.fmt("%@ 剪贴板", AppBrand.name)
             window.isFloatingPanel = true
             // Keep the shelf on screen while the original app accepts the
             // paste. AppKit must not hide it before our slide-out animation.
@@ -346,7 +346,7 @@ final class AppController {
                 // Liquid Glass changes its rendering in a key window. The
                 // backdrop stays non-key when keyboard focus is transferred.
                 let backdrop = ShelfBackdropPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-                backdrop.title = "\(AppBrand.name) 面板背景"
+                backdrop.title = L10n.fmt("%@ 面板背景", AppBrand.name)
                 backdrop.isFloatingPanel = true
                 backdrop.level = window.level
                 backdrop.collectionBehavior = window.collectionBehavior
@@ -544,7 +544,7 @@ final class AppController {
     @discardableResult func copy(_ clip: Clip, plainText: Bool = false, to pasteboard: NSPasteboard = .general) -> Bool {
         guard write(clip, plainText: plainText, to: pasteboard) else { return false }
         recordCopiedClips([clip])
-        flash("已复制到剪贴板")
+        flash(L10n.tr("已复制到剪贴板"))
         return true
     }
 
@@ -589,17 +589,17 @@ final class AppController {
         let payloads = clips.compactMap { store.payload(for: $0) }
         guard payloads.count == clips.count,
               let payload = ClipboardCapture.selectionPayload(clips: clips, payloads: payloads, plainText: plainText) else {
-            flash("所选内容无法作为纯文本复制")
+            flash(L10n.tr("所选内容无法作为纯文本复制"))
             return false
         }
-        guard ClipboardCapture.write(payload, to: pasteboard) else { flash("无法写入剪贴板"); return false }
+        guard ClipboardCapture.write(payload, to: pasteboard) else { flash(L10n.tr("无法写入剪贴板")); return false }
         acknowledgeOwnClipboardChange(on: pasteboard)
         if dismiss {
             pendingCopiedClips.append((clips, .now))
             if let dismissShelf { dismissShelf() } else { hideShelf() }
         } else {
             recordCopiedClips(clips)
-            flash("已复制 \(clips.count) 项")
+            flash(L10n.fmt("已复制 %lld 项", clips.count))
         }
         return true
     }
@@ -641,7 +641,7 @@ final class AppController {
                 Task { @MainActor in
                     guard let self else { return }
                     self.store.setBoard(self.store.clips.filter { ids.contains($0.id) }, boardID: board.id, included: true)
-                    self.flash("已加入「\(board.name)」")
+                    self.flash(L10n.fmt("已加入「%@」", board.name))
                 }
             }
             return true
@@ -662,7 +662,7 @@ final class AppController {
         if plainText {
             guard let payload = store.payload(for: clip) else { return false }
             let text = ClipboardCapture.plainText(in: payload, fallback: clip.text)
-            guard !text.isEmpty else { flash("这条内容没有文本"); return false }
+            guard !text.isEmpty else { flash(L10n.tr("这条内容没有文本")); return false }
             pasteboard.clearContents()
             result = pasteboard.setString(text, forType: .string)
         } else {
@@ -670,7 +670,7 @@ final class AppController {
             result = ClipboardCapture.write(payload, to: pasteboard)
         }
         acknowledgeOwnClipboardChange(on: pasteboard)
-        if !result { flash("无法写入剪贴板") }
+        if !result { flash(L10n.tr("无法写入剪贴板")) }
         return result
     }
 
@@ -682,7 +682,7 @@ final class AppController {
                 let urls = payload.items.flatMap { $0 }.filter { $0.type == NSPasteboard.PasteboardType.fileURL.rawValue }
                     .compactMap { String(data: $0.data, encoding: .utf8) }.compactMap(URL.init(string:))
                 if urls.contains(where: { !FileManager.default.fileExists(atPath: $0.path) }) {
-                    flash("原文件在这台 Mac 上不存在；当前同步的是文件引用")
+                    flash(L10n.tr("原文件在这台 Mac 上不存在；当前同步的是文件引用"))
                     return
                 }
             }
@@ -763,7 +763,7 @@ final class AppController {
         let session = PreviewSession(items: items, selected: clip.id, controller: self)
         let window = PreviewWindow(contentRect: NSRect(x: 0, y: 0, width: 680, height: 500),
                               styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        window.title = "内容预览"
+        window.title = L10n.tr("内容预览")
         window.isReleasedWhenClosed = false
         window.contentView = NSHostingView(rootView: PreviewGallery(session: session))
         window.onMove = { session.move($0) }
@@ -783,7 +783,7 @@ final class AppController {
         if settingsWindow == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 510),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.title = "\(AppBrand.name) 设置"
+            window.title = L10n.fmt("%@ 设置", AppBrand.name)
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: PreferencesView(controller: self))
             settingsWindow = window
@@ -797,7 +797,7 @@ final class AppController {
         if privacyWindow == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 600, height: 650),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.title = "小贴隐私政策"
+            window.title = L10n.tr("小贴隐私政策")
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: PrivacyPolicyView())
             privacyWindow = window
@@ -811,7 +811,7 @@ final class AppController {
         if recordingNoticeWindow == nil {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 500, height: 420),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
-            window.title = "启用小贴记录"
+            window.title = L10n.tr("启用小贴记录")
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: RecordingNoticeView(controller: self))
             recordingNoticeWindow = window
@@ -850,7 +850,7 @@ final class AppController {
 
     @discardableResult func eraseLibrary(clearClipboard: Bool = false) -> Bool {
         guard editorWindow?.session?.changed != true else {
-            store.errorMessage = "请先保存或关闭正在编辑的内容，再全部删除。"
+            store.errorMessage = L10n.tr("请先保存或关闭正在编辑的内容，再全部删除。")
             return false
         }
         withdrawRecording()
@@ -863,7 +863,7 @@ final class AppController {
         hideShelf(restoreFocus: false)
         if clearClipboard { NSPasteboard.general.clearContents() }
         lastChangeCount = NSPasteboard.general.changeCount
-        flash("已全部删除并停止记录")
+        flash(L10n.tr("已全部删除并停止记录"))
         return true
     }
 

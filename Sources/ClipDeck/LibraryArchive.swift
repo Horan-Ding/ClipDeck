@@ -6,14 +6,14 @@ enum LibraryTransferError: LocalizedError {
     case invalidArchive, unsupportedVersion, invalidRecord, invalidSettings, unavailable, cloudActive, backupFailed, settingsPending
     var errorDescription: String? {
         switch self {
-        case .invalidArchive: "备份文件损坏或不完整，没有导入。"
-        case .unsupportedVersion: "此备份来自较新版本，请先更新小贴。"
-        case .invalidRecord: "备份中的内容或附件未通过校验，没有导入。"
-        case .invalidSettings: "备份设置不受支持，没有导入。"
-        case .unavailable: "资料库尚未就绪，请稍后再试。"
-        case .cloudActive: "请先关闭 iCloud 同步并重启小贴，再导入完整备份。"
-        case .backupFailed: "无法创建导入前备份，已有资料未被替换。"
-        case .settingsPending: "内容已导入，设置尚未保存完成。请重开小贴以继续恢复；导入前备份仍保留。"
+        case .invalidArchive: L10n.tr("备份文件损坏或不完整，没有导入。")
+        case .unsupportedVersion: L10n.tr("此备份来自较新版本，请先更新小贴。")
+        case .invalidRecord: L10n.tr("备份中的内容或附件未通过校验，没有导入。")
+        case .invalidSettings: L10n.tr("备份设置不受支持，没有导入。")
+        case .unavailable: L10n.tr("资料库尚未就绪，请稍后再试。")
+        case .cloudActive: L10n.tr("请先关闭 iCloud 同步并重启小贴，再导入完整备份。")
+        case .backupFailed: L10n.tr("无法创建导入前备份，已有资料未被替换。")
+        case .settingsPending: L10n.tr("内容已导入，设置尚未保存完成。请重开小贴以继续恢复；导入前备份仍保留。")
         }
     }
 }

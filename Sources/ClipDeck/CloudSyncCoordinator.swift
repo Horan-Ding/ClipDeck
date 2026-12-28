@@ -162,7 +162,7 @@ enum CloudFetchPolicy {
             do { _ = try await database.recordZone(for: zoneID) }
             catch let error as CKError where error.code == .zoneNotFound || error.code == .unknownItem {
                 if (try journal.control("zoneInitialized:" + identity.key)) != nil {
-                    throw NSError(domain: "XiaotieSync", code: 2, userInfo: [NSLocalizedDescriptionKey: "云端同步区域已删除，已暂停同步并保留本机资料。"])
+                    throw NSError(domain: "XiaotieSync", code: 2, userInfo: [NSLocalizedDescriptionKey: L10n.tr("云端同步区域已删除，已暂停同步并保留本机资料。")])
                 }
                 _ = try await database.save(CKRecordZone(zoneID: zoneID))
             }
@@ -190,7 +190,7 @@ enum CloudFetchPolicy {
             engine = CKSyncEngine(configuration)
             importFailed = false
             try? FileManager.default.removeItem(at: assetRoot)
-            status("iCloud 已连接 · 正在检查更新…")
+            status(L10n.tr("iCloud 已连接 · 正在检查更新…"))
             return true
         } catch {
             journal.context.rollback()
@@ -218,7 +218,7 @@ enum CloudFetchPolicy {
         do {
             lastFailure = nil
             blockedRecords.removeAll()
-            status("正在同步 iCloud…")
+            status(L10n.tr("正在同步 iCloud…"))
             var rounds = 0
             repeat {
                 let fetch = needsFetch
@@ -248,11 +248,11 @@ enum CloudFetchPolicy {
             if let lastFailure { throw lastFailure }
             let remaining = try journal.pendingKeys().count
             if remaining > 0 {
-                status("iCloud 已连接 · 还有 \(remaining) 项等待上传")
+                status(L10n.fmt("iCloud 已连接 · 还有 %lld 项等待上传", remaining))
                 return false
             }
             failures = 0; retryAfter = .distantPast
-            status("iCloud · 最近同步 \(Date.now.formatted(date: .omitted, time: .shortened))")
+            status(L10n.fmt("iCloud · 最近同步 %@", Date.now.formatted(date: .omitted, time: .shortened)))
             changed()
             return true
         } catch {
@@ -276,7 +276,7 @@ enum CloudFetchPolicy {
         failures += 1
         let suggested = (error as? CKError)?.retryAfterSeconds ?? min(60, pow(2, Double(min(failures, 6))))
         retryAfter = .now.addingTimeInterval(max(2, suggested))
-        status("同步暂未完成：\(error.localizedDescription)")
+        status(L10n.fmt("同步暂未完成：%@", error.localizedDescription))
     }
 
     nonisolated func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
@@ -333,7 +333,7 @@ enum CloudFetchPolicy {
             case .fetchedDatabaseChanges(let changes):
                 if changes.deletions.contains(where: { $0.zoneID == zoneID }) {
                     importFailed = true
-                    throw NSError(domain: "XiaotieSync", code: 2, userInfo: [NSLocalizedDescriptionKey: "云端同步区域已删除，已暂停同步并保留本机资料。"])
+                    throw NSError(domain: "XiaotieSync", code: 2, userInfo: [NSLocalizedDescriptionKey: L10n.tr("云端同步区域已删除，已暂停同步并保留本机资料。")])
                 }
             case .sentRecordZoneChanges(let changes):
                 for record in changes.savedRecords {

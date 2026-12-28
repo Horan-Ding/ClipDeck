@@ -17,10 +17,10 @@ struct ClipDeckApp: App {
                         .keyboardShortcut(",", modifiers: .command)
                 }
                 CommandGroup(replacing: .undoRedo) {
-                    Button("撤销" + (delegate.controller.store.undoActionName.map { " " + $0 } ?? "")) {
+                    Button(L10n.tr("撤销") + (delegate.controller.store.undoActionName.map { " " + $0 } ?? "")) {
                         delegate.controller.performHistory()
                     }.keyboardShortcut("z", modifiers: .command)
-                    Button("重做" + (delegate.controller.store.redoActionName.map { " " + $0 } ?? "")) {
+                    Button(L10n.tr("重做") + (delegate.controller.store.redoActionName.map { " " + $0 } ?? "")) {
                         delegate.controller.performHistory(redoing: true)
                     }.keyboardShortcut("z", modifiers: [.command, .shift])
                 }
@@ -65,7 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.registerForRemoteNotifications()
         }
         let status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName: "square.stack.3d.up", accessibilityDescription: "\(AppBrand.name) 剪贴板")
+        status.button?.image = NSImage(systemSymbolName: "square.stack.3d.up", accessibilityDescription: L10n.fmt("%@ 剪贴板", AppBrand.name))
         status.button?.target = self
         status.button?.action = #selector(statusClicked(_:))
         status.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -103,15 +103,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func statusClicked(_ sender: NSStatusBarButton) {
         if NSApp.currentEvent?.type == .rightMouseUp {
             let menu = NSMenu()
-            menu.addItem(withTitle: "打开 \(AppBrand.name)", action: #selector(showShelf), keyEquivalent: "")
-            menu.addItem(withTitle: "粘贴栈", action: #selector(toggleStack), keyEquivalent: "")
-            menu.addItem(withTitle: !controller.privacy.allowsRecording ? "启用记录…" : controller.paused ? "继续记录" : "暂停记录", action: #selector(togglePause), keyEquivalent: "")
+            menu.addItem(withTitle: L10n.fmt("打开 %@", AppBrand.name), action: #selector(showShelf), keyEquivalent: "")
+            menu.addItem(withTitle: L10n.tr("粘贴栈"), action: #selector(toggleStack), keyEquivalent: "")
+            menu.addItem(withTitle: L10n.tr(!controller.privacy.allowsRecording ? "启用记录…" : controller.paused ? "继续记录" : "暂停记录"), action: #selector(togglePause), keyEquivalent: "")
             #if DIRECT_DIST && !APP_STORE
-            menu.addItem(withTitle: "启动直贴助手…", action: #selector(startPasteHelper), keyEquivalent: "")
+            menu.addItem(withTitle: L10n.tr("启动直贴助手…"), action: #selector(startPasteHelper), keyEquivalent: "")
             #endif
-            menu.addItem(withTitle: "设置…", action: #selector(settings), keyEquivalent: ",")
+            menu.addItem(withTitle: L10n.tr("设置…"), action: #selector(settings), keyEquivalent: ",")
             menu.addItem(.separator())
-            menu.addItem(withTitle: "退出 \(AppBrand.name)", action: #selector(quit), keyEquivalent: "q")
+            menu.addItem(withTitle: L10n.fmt("退出 %@", AppBrand.name), action: #selector(quit), keyEquivalent: "q")
             menu.items.forEach { $0.target = self }
             statusItem?.menu = menu
             sender.performClick(nil)

@@ -29,9 +29,9 @@ enum CloudIdentityError: LocalizedError {
     case unknownLegacy, unsupportedTransition, backupFailed
     var errorDescription: String? {
         switch self {
-        case .unknownLegacy: "无法确认旧同步状态的来源，已停止同步。请先导出备份再迁移。"
-        case .unsupportedTransition: "当前资料库属于另一同步环境，已停止同步并保留原资料。请使用备份导入或恢复对应版本。"
-        case .backupFailed: "无法完成同步环境切换前的备份，原资料与同步状态保持保留。"
+        case .unknownLegacy: L10n.tr("无法确认旧同步状态的来源，已停止同步。请先导出备份再迁移。")
+        case .unsupportedTransition: L10n.tr("当前资料库属于另一同步环境，已停止同步并保留原资料。请使用备份导入或恢复对应版本。")
+        case .backupFailed: L10n.tr("无法完成同步环境切换前的备份，原资料与同步状态保持保留。")
         }
     }
 }

@@ -22,12 +22,20 @@
   ],
   "product": {
     "name": "小贴",
+    "englishName": "Pastelet",
     "subdomain": "xiaotie",
-    "status": "prelaunch",
-    "appStoreURL": "",
+    "status": "released",
+    "appStoreURL": "https://apps.apple.com/app/id6831480984",
     "priceCNY": 68,
+    "priceUSD": "9.99",
     "trialDays": 14,
-    "minimumMacOS": "14"
+    "directTrialDays": 7,
+    "minimumMacOS": "14",
+    "overseasHost": "pastelet.luxbitlabs.com",
+    "overseasBrand": "Luxbit Labs",
+    "overseasBrandURL": "https://luxbitlabs.com/",
+    "overseasEmail": "support@luxbitlabs.com",
+    "directDownloadURL": ""
   },
   "hosting": {
     "layout": "single",

@@ -4,7 +4,7 @@ struct SearchScope: Equatable {
     enum Period: String, CaseIterable {
         case all, today, week, month
         var title: String {
-            switch self { case .all: "不限时间"; case .today: "今天"; case .week: "最近 7 天"; case .month: "最近 30 天" }
+            switch self { case .all: L10n.tr("不限时间"); case .today: L10n.tr("今天"); case .week: L10n.tr("最近 7 天"); case .month: L10n.tr("最近 30 天") }
         }
     }
     var kind = ""
@@ -16,7 +16,7 @@ struct SearchScope: Equatable {
     func includes(_ clip: Clip, now: Date = .now, calendar: Calendar = .current) -> Bool {
         if !kind.isEmpty, clip.kind.rawValue != kind { return false }
         if !application.isEmpty, clip.sourceBundleID != application { return false }
-        let name = clip.deviceName.isEmpty ? "这台 Mac" : clip.deviceName
+        let name = clip.deviceName.isEmpty ? L10n.tr("这台 Mac") : clip.deviceName
         if !device.isEmpty, name != device { return false }
         switch period {
         case .all: return true

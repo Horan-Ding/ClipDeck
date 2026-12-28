@@ -93,8 +93,8 @@ struct CloudSyncSettingsView: View {
             Section("你的私人 iCloud") {
                 LabeledContent("状态", value: controller.store.syncStatus)
                 if controller.store.cloudEnabled {
-                    LabeledContent("待上传", value: "\(controller.store.pendingSyncCount) 项")
-                    Button(syncing ? "正在同步…" : "立即同步") {
+                    LabeledContent("待上传", value: L10n.fmt("%lld 项", controller.store.pendingSyncCount))
+                    Button(L10n.tr(syncing ? "正在同步…" : "立即同步")) {
                         syncing = true
                         Task { _ = await controller.store.synchronizeNow(); syncing = false }
                     }
@@ -108,7 +108,7 @@ struct CloudSyncSettingsView: View {
                 }))
                 .disabled(!controller.store.cloudConfigured)
                 if controller.cloudSync.enabled != controller.store.cloudEnabled {
-                    Text(controller.store.cloudEnabled ? "关闭请求已保存。当前仍在同步，请退出并重新打开小贴以停止同步。" : "启用请求已保存。退出并重新打开小贴后开始同步。")
+                    Text(L10n.tr(controller.store.cloudEnabled ? "关闭请求已保存。当前仍在同步，请退出并重新打开小贴以停止同步。" : "启用请求已保存。退出并重新打开小贴后开始同步。"))
                         .foregroundStyle(.orange)
                 }
                 if !controller.store.cloudConfigured {

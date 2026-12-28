@@ -48,6 +48,7 @@ else
 fi
 cp Assets/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp Configuration/PrivacyInfo.xcprivacy "$app/Contents/Resources/PrivacyInfo.xcprivacy"
+cp -R Resources/en.lproj Resources/zh-Hans.lproj "$app/Contents/Resources/"
 
 python3 - "$app" "$helper" "$license_build" <<'PY'
 from pathlib import Path

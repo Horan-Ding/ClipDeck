@@ -57,7 +57,7 @@ struct CommerceView: View {
                                 .accessibilityIdentifier("commerce.startTrial")
                         }
                         Button { Task { await commerce.purchase(.lifetime) } } label: {
-                            Text(commerce.offer(.lifetime).map { "永久解锁 · \($0.displayPrice)" } ?? "永久解锁 · 暂未读取到价格")
+                            Text(commerce.offer(.lifetime).map { L10n.fmt("永久解锁 · %@", $0.displayPrice) } ?? L10n.tr("永久解锁 · 暂未读取到价格"))
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent).controlSize(.large)
@@ -98,9 +98,9 @@ extension AppController {
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 510, height: 540),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
             #if DIRECT_LICENSE && DIRECT_DIST && !APP_STORE
-            window.title = "小贴 · 试用与授权"
+            window.title = L10n.tr("小贴 · 试用与授权")
             #else
-            window.title = "小贴 · 试用与购买"
+            window.title = L10n.tr("小贴 · 试用与购买")
             #endif
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: CommerceView(commerce: commerce))

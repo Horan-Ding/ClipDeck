@@ -142,12 +142,12 @@ enum SyncDataError: LocalizedError {
     case invalidValue, invalidDocument, missingAsset(String), accountChanged, legacyTimeout, legacyBoardConflict
     var errorDescription: String? {
         switch self {
-        case .invalidValue: return "同步资料格式不受支持，原资料已保留。"
-        case .invalidDocument: return "云端资料格式或版本不匹配，已暂停导入。"
-        case .missingAsset(let field): return "同步附件未完整读取（\(field)），原资料已保留。"
-        case .accountChanged: return "iCloud 账户已更换，同步已暂停。请恢复原账户；本机资料仍保留。"
-        case .legacyTimeout: return "旧版 iCloud 资料尚未收发完成，迁移已暂停；本机资料仍可使用。"
-        case .legacyBoardConflict: return "某个旧分类已在云端删除，但本机有新编辑。迁移已暂停并保留本机资料，请先整理该分类后重试。"
+        case .invalidValue: return L10n.tr("同步资料格式不受支持，原资料已保留。")
+        case .invalidDocument: return L10n.tr("云端资料格式或版本不匹配，已暂停导入。")
+        case .missingAsset(let field): return L10n.fmt("同步附件未完整读取（%@），原资料已保留。", field)
+        case .accountChanged: return L10n.tr("iCloud 账户已更换，同步已暂停。请恢复原账户；本机资料仍保留。")
+        case .legacyTimeout: return L10n.tr("旧版 iCloud 资料尚未收发完成，迁移已暂停；本机资料仍可使用。")
+        case .legacyBoardConflict: return L10n.tr("某个旧分类已在云端删除，但本机有新编辑。迁移已暂停并保留本机资料，请先整理该分类后重试。")
         }
     }
 }

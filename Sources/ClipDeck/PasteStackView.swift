@@ -42,7 +42,7 @@ struct PasteStackView: View {
             Divider()
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    Text("\(controller.pasteStack.entries.count) 项").font(.caption).foregroundStyle(.secondary)
+                    Text(L10n.fmt("%lld 项", controller.pasteStack.entries.count)).font(.caption).foregroundStyle(.secondary)
                     Spacer()
                     Button("复制下一项") { controller.consumeStack() }.disabled(controller.pasteStack.entries.isEmpty)
                 }

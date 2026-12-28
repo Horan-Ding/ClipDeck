@@ -9,6 +9,7 @@ clipdeck_app="$PWD/build/小贴.app"
 mkdir -p "$clipdeck_app/Contents/MacOS" "$clipdeck_app/Contents/Resources"
 cp "$clipdeck_bin_dir/ClipDeck" "$clipdeck_app/Contents/MacOS/ClipDeck"
 cp Assets/AppIcon.icns "$clipdeck_app/Contents/Resources/AppIcon.icns"
+cp -R Resources/en.lproj Resources/zh-Hans.lproj "$clipdeck_app/Contents/Resources/"
 python3 - "$PWD" "$clipdeck_app" <<'PY'
 import plistlib, sys
 from pathlib import Path

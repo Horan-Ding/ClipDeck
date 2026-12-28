@@ -78,7 +78,7 @@ struct ShortcutRecorder: NSViewRepresentable {
         button.recording = recording; button.commit = commit; button.binding = binding
         button.setAccessibilityElement(true)
         button.setAccessibilityRole(.button)
-        button.setAccessibilityLabel("录制快捷键")
+        button.setAccessibilityLabel(L10n.tr("录制快捷键"))
         return button
     }
     func updateNSView(_ button: ShortcutRecorderButton, context: Context) {
@@ -95,15 +95,15 @@ final class ShortcutRecorderButton: NSButton {
     var commit: (ShortcutBinding) -> Bool = { _ in false }
     override var acceptsFirstResponder: Bool { true }
     @objc func beginRecording() {
-        listening = true; title = "按下快捷键…"; recording(true)
+        listening = true; title = L10n.tr("按下快捷键…"); recording(true)
         window?.makeFirstResponder(self)
     }
     private func finish() { listening = false; title = binding.caption; recording(false) }
     override func keyDown(with event: NSEvent) {
         guard listening else { super.keyDown(with: event); return }
         if event.keyCode == 53 { finish(); return }
-        guard let shortcut = ShortcutBinding.captured(event) else { title = "请加入 ⌘ / ⌃ / ⌥"; return }
-        guard commit(shortcut) else { title = "快捷键重复，请重试"; return }
+        guard let shortcut = ShortcutBinding.captured(event) else { title = L10n.tr("请加入 ⌘ / ⌃ / ⌥"); return }
+        guard commit(shortcut) else { title = L10n.tr("快捷键重复，请重试"); return }
         binding = shortcut; finish()
     }
     override func resignFirstResponder() -> Bool {

@@ -3,7 +3,7 @@ import AppKit
 enum ShelfDisplayMode: String, Codable, CaseIterable, Identifiable {
     case cards, list
     var id: Self { self }
-    var title: String { self == .cards ? "卡片" : "列表" }
+    var title: String { L10n.tr(self == .cards ? "卡片" : "列表") }
     var symbol: String { self == .cards ? "rectangle.grid.1x2" : "list.bullet" }
 }
 
@@ -12,7 +12,7 @@ enum ShelfPosition: String, Codable, CaseIterable, Identifiable {
     var id: Self { self }
     var isSide: Bool { self == .left || self == .right }
     var title: String {
-        switch self { case .bottom: "底部"; case .top: "顶部"; case .left: "左侧"; case .right: "右侧"; case .center: "居中" }
+        switch self { case .bottom: L10n.tr("底部"); case .top: L10n.tr("顶部"); case .left: L10n.tr("左侧"); case .right: L10n.tr("右侧"); case .center: L10n.tr("居中") }
     }
     var symbol: String {
         switch self {

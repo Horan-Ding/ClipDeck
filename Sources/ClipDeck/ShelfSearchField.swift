@@ -14,8 +14,8 @@ struct ShelfSearchField: NSViewRepresentable {
         field.focusRingType = .none
         field.font = .systemFont(ofSize: 12)
         field.textColor = .labelColor
-        field.placeholderString = "搜索内容、应用或图片文字"
-        field.setAccessibilityLabel("搜索剪贴板")
+        field.placeholderString = L10n.tr("搜索内容、应用或图片文字")
+        field.setAccessibilityLabel(L10n.tr("搜索剪贴板"))
         field.delegate = context.coordinator
         field.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         controller.searchField = field
