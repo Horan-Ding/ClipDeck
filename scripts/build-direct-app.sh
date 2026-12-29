@@ -65,7 +65,7 @@ info.update(CFBundleIdentifier='dev.clipdeck.direct', CFBundleDisplayName='小�
             CFBundleShortVersionString='0.7.14', CFBundleVersion='45',
             CloudKitContainerIdentifier='', CloudKitEnvironment='Production')
 if license_build != 'off':
-    info.update(CFBundleShortVersionString='0.8.0', CFBundleVersion='46')
+    info.update(CFBundleShortVersionString='0.8.1', CFBundleVersion='47')
 if license_build == 'candidate':
     info.update(CFBundleIdentifier='dev.clipdeck.direct.licensepreview', CFBundleDisplayName='小贴官网授权预览')
 if license_build == 'release':
@@ -116,7 +116,7 @@ if license_build == 'release':
 (app / 'Contents/Info.plist').write_bytes(plistlib.dumps(info))
 # Keep the helper version independent so a host-only update can preserve its code identity.
 helper_info = {key: info[key] for key in ('CFBundlePackageType', 'LSMinimumSystemVersion', 'LSUIElement')}
-helper_info.update(CFBundleShortVersionString='0.7.7', CFBundleVersion='38')
+helper_info.update(CFBundleShortVersionString='0.7.8', CFBundleVersion='39')
 helper_info.update(CFBundleName='小贴直贴助手', CFBundleDisplayName='小贴直贴助手',
                    CFBundleIdentifier='dev.clipdeck.direct.helper', CFBundleExecutable='DirectPasteHelper')
 (helper / 'Contents/Info.plist').write_bytes(plistlib.dumps(helper_info))

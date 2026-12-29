@@ -125,13 +125,17 @@ import os
 
     private func sendPaste(to target: pid_t) -> Bool {
         guard CGPreflightPostEventAccess(),
-              let source = CGEventSource(stateID: .privateState),
+              NSWorkspace.shared.frontmostApplication?.processIdentifier == target,
+              let source = CGEventSource(stateID: .combinedSessionState),
               let down = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ANSI_V), keyDown: true),
               let up = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(kVK_ANSI_V), keyDown: false) else { return false }
+        source.setLocalEventsFilterDuringSuppressionState([.permitLocalMouseEvents, .permitSystemDefinedEvents],
+                                                          state: .eventSuppressionStateSuppressionInterval)
         down.flags = .maskCommand
         up.flags = .maskCommand
-        down.postToPid(target)
-        up.postToPid(target)
+        down.post(tap: .cgAnnotatedSessionEventTap)
+        usleep(8_000)
+        up.post(tap: .cgAnnotatedSessionEventTap)
         return true
     }
 }
