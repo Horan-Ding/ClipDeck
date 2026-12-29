@@ -62,7 +62,7 @@ final class AppController {
     @ObservationIgnored private var previousApp: NSRunningApplication?
     #if DIRECT_DIST && !APP_STORE
     @ObservationIgnored private var pendingDirectPaste: Task<Void, Never>?
-    private static let directPasteLog = Logger(subsystem: DirectPasteIPC.appID, category: "DirectPaste")
+    private static let directPasteLog = Logger(subsystem: "dev.clipdeck.direct", category: "DirectPaste")
     #endif
     @ObservationIgnored private var workspaceActivationObserver: NSObjectProtocol?
     @ObservationIgnored private var keyMonitor: Any?
@@ -689,26 +689,53 @@ final class AppController {
         }
         #if DIRECT_DIST && !APP_STORE
         if requestPaste, !store.isDemo, commerce.allowsPaidFeatures {
-            if let target = previousApp, !target.isTerminated, let helper = DirectPasteClient.runningHelper() {
-                let copied = copySelection(clips, plainText: plainText, dismiss: true, dismissShelf: {
-                    self.pasteBeforeHidingShelf(using: helper, to: target)
-                })
-                if !copied { Self.directPasteLog.info("Unable to copy the selection before direct paste") }
-                return
+            if let target = previousApp, !target.isTerminated {
+                if DirectPasteService.isAuthorized {
+                    let copied = copySelection(clips, plainText: plainText, dismiss: true, dismissShelf: {
+                        self.pasteBeforeHidingShelf(to: target)
+                    })
+                    if !copied { Self.directPasteLog.info("Unable to copy the selection before direct paste") }
+                    return
+                } else {
+                    _ = copySelection(clips, plainText: plainText, dismiss: true)
+                    promptDirectPastePermissionIfNeeded()
+                    return
+                }
             }
-            Self.directPasteLog.info("No target application or running helper")
+            Self.directPasteLog.info("No target application for direct paste")
         }
         #endif
         _ = copySelection(clips, plainText: plainText, dismiss: true)
     }
 
     #if DIRECT_DIST && !APP_STORE
+    @ObservationIgnored private var promptedDirectPasteThisSession = false
+
+    private func promptDirectPastePermissionIfNeeded() {
+        guard !promptedDirectPasteThisSession else { return }
+        promptedDirectPasteThisSession = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            guard !DirectPasteService.isAuthorized else { return }
+            let alert = NSAlert()
+            alert.messageText = L10n.tr("开启回车直接粘贴")
+            alert.informativeText = L10n.tr("当前内容已复制到剪贴板（可先按 ⌘V 粘贴）。\n\n授予「小贴官网版」辅助功能权限后，按回车即可直接粘贴到原输入框。如果升级后列表里已有勾选但仍不生效，请先选中旧条目点「-」移除再重新开启。")
+            alert.addButton(withTitle: L10n.tr("前往授权…"))
+            alert.addButton(withTitle: L10n.tr("暂不开启"))
+            NSApp.activate(ignoringOtherApps: true)
+            if alert.runModal() == .alertFirstButtonReturn {
+                _ = DirectPasteService.requestAccess(prompt: true)
+                DirectPasteService.openAccessibilitySettings()
+            }
+        }
+    }
+
     private func cancelDirectPaste() {
         pendingDirectPaste?.cancel()
         pendingDirectPaste = nil
     }
 
-    private func pasteBeforeHidingShelf(using helper: NSRunningApplication, to target: NSRunningApplication) {
+    private func pasteBeforeHidingShelf(to target: NSRunningApplication) {
         let targetPID = target.processIdentifier
         let sourcePID = ProcessInfo.processInfo.processIdentifier
         let frontmostPID = NSWorkspace.shared.frontmostApplication?.processIdentifier
@@ -749,8 +776,8 @@ final class AppController {
                 do { try await Task.sleep(for: .milliseconds(8)) } catch { return }
             }
             guard !Task.isCancelled else { return }
-            let posted = await DirectPasteClient.request(helper: helper, target: targetPID, changeCount: changeCount)
-            Self.directPasteLog.info("Direct paste helper acknowledged event: \(posted)")
+            let posted = DirectPasteService.postPaste(to: targetPID)
+            Self.directPasteLog.info("Direct paste posted: \(posted)")
             if posted { try? await Task.sleep(for: .milliseconds(32)) }
         }
     }

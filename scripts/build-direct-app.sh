@@ -28,29 +28,22 @@ prebuilt="${XIAOTIE_DIRECT_PREBUILT_BIN_DIR:-}"
 scratch="$output/SwiftPM"
 app="$output/小贴官网版.app"
 if [[ "$license_build" == candidate ]]; then app="$output/小贴官网授权预览.app"; fi
-helper="$app/Contents/Library/LoginItems/小贴直贴助手.app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$helper/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
 if [[ -n "$prebuilt" ]]; then
     [[ "$license_build" == release ]] || { echo 'Prebuilt binaries are for website releases' >&2; exit 1; }
-    for binary in ClipDeck DirectPasteHelper; do
-        xcrun lipo "$prebuilt/$binary" -verify_arch arm64 x86_64
-    done
+    xcrun lipo "$prebuilt/ClipDeck" -verify_arch arm64 x86_64
     cp "$prebuilt/ClipDeck" "$app/Contents/MacOS/ClipDeck"
-    cp "$prebuilt/DirectPasteHelper" "$helper/Contents/MacOS/DirectPasteHelper"
 else
     swift build --scratch-path "$scratch" --configuration release "${flags[@]}"
     bin_dir="$(swift build --scratch-path "$scratch" --configuration release --show-bin-path)"
     cp "$bin_dir/ClipDeck" "$app/Contents/MacOS/ClipDeck"
-    xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macosx14.0" -DDIRECT_PASTE_HELPER \
-        Sources/ClipDeck/DirectPasteIPC.swift Sources/DirectPasteHelper/main.swift \
-        -o "$helper/Contents/MacOS/DirectPasteHelper"
 fi
 cp Assets/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp Configuration/PrivacyInfo.xcprivacy "$app/Contents/Resources/PrivacyInfo.xcprivacy"
 cp -R Resources/en.lproj Resources/zh-Hans.lproj "$app/Contents/Resources/"
 
-python3 - "$app" "$helper" "$license_build" <<'PY'
+python3 - "$app" "$license_build" <<'PY'
 from pathlib import Path
 import os
 import plistlib
@@ -58,14 +51,14 @@ import re
 import sys
 import urllib.parse
 
-app, helper = map(Path, sys.argv[1:3])
-license_build = sys.argv[3]
+app = Path(sys.argv[1])
+license_build = sys.argv[2]
 info = plistlib.loads(Path('Configuration/Info.plist').read_bytes())
 info.update(CFBundleIdentifier='dev.clipdeck.direct', CFBundleDisplayName='小贴官网版',
             CFBundleShortVersionString='0.7.14', CFBundleVersion='45',
             CloudKitContainerIdentifier='', CloudKitEnvironment='Production')
 if license_build != 'off':
-    info.update(CFBundleShortVersionString='0.8.1', CFBundleVersion='47')
+    info.update(CFBundleShortVersionString='0.8.2', CFBundleVersion='48')
 if license_build == 'candidate':
     info.update(CFBundleIdentifier='dev.clipdeck.direct.licensepreview', CFBundleDisplayName='小贴官网授权预览')
 if license_build == 'release':
@@ -114,12 +107,6 @@ if license_build == 'release':
         entitlements['com.apple.developer.aps-environment'] = 'production'
     (app.parent / 'DirectLicense.entitlements').write_bytes(plistlib.dumps(entitlements))
 (app / 'Contents/Info.plist').write_bytes(plistlib.dumps(info))
-# Keep the helper version independent so a host-only update can preserve its code identity.
-helper_info = {key: info[key] for key in ('CFBundlePackageType', 'LSMinimumSystemVersion', 'LSUIElement')}
-helper_info.update(CFBundleShortVersionString='0.7.8', CFBundleVersion='39')
-helper_info.update(CFBundleName='小贴直贴助手', CFBundleDisplayName='小贴直贴助手',
-                   CFBundleIdentifier='dev.clipdeck.direct.helper', CFBundleExecutable='DirectPasteHelper')
-(helper / 'Contents/Info.plist').write_bytes(plistlib.dumps(helper_info))
 PY
 
 if [[ "$identity" == '-' ]]; then
@@ -127,7 +114,6 @@ if [[ "$identity" == '-' ]]; then
 else
     signature=(--sign "$identity" --timestamp)
 fi
-codesign --force --options runtime "${signature[@]}" "$helper"
 if [[ "$license_build" == release ]]; then
     cp "$XIAOTIE_DIRECT_PROVISIONING_PROFILE" "$app/Contents/embedded.provisionprofile"
     signature+=(--entitlements "$output/DirectLicense.entitlements")

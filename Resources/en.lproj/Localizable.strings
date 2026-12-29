@@ -426,6 +426,19 @@
 "你可搜索、编辑、逐项删除；普通逐项删除支持本次运行内撤销。也可在设置 → 隐私选择“全部删除并停止记录”，包括收藏、分类、图片、识别文字、临时粘贴栈、应用内撤销记录及本机自动创建的导入前、同步迁移备份。全部删除不可通过撤销恢复，并会撤回记录授权。系统剪贴板可另外勾选清空。删除指应用可访问资料的逻辑删除，不承诺磁盘覆写；系统或手工备份、历史升级备份（包括迁移时保留的旧版云端备份）与接收过内容的其他 App 需要另行管理；新版中的删除不会一并清除这些备份。为避免离线设备恢复已删除内容，私人数据库会保留不含正文和附件的删除标记。启用 iCloud 时，删除会同步到云端及其他在线设备，须等待删除同步完成；离线设备的副本不会即时删除。关闭同步期间的本地删除不代表已删除云端副本。需要删除云端资料时，应保持同步开启及网络可用，待同步完成后再关闭。" = "You can search, edit, or delete individual items (with in-session undo), or run \"Delete All & Stop Recording\" in Settings → Privacy to permanently remove all items, favorites, boards, images, OCR text, Paste Stack, undo history, and automatic backups while withdrawing recording consent. When iCloud Sync is enabled, deletions propagate to your private cloud database.";
 "如需了解本政策、提出隐私请求或报告问题，请联系 netcasemail@163.com。开发者无法远程读取、找回或替你删除你的资料库。将来增加网络服务或改变信息用途时，会在启用前更新说明并按适用规则征得所需同意。" = "For questions or privacy requests, contact support@luxbitlabs.com (or netcasemail@163.com). The developer cannot remotely read, recover, or delete your library.";
 
+/* Direct Paste Guidance */
+"回车直接粘贴" = "Direct Paste on Return";
+"已开启" = "Enabled";
+"未授权（当前仅复制）" = "Not Authorized (Copy Only)";
+"开启回车直接粘贴" = "Enable Direct Paste on Return";
+"当前内容已复制到剪贴板（可先按 ⌘V 粘贴）。\n\n授予「小贴官网版」辅助功能权限后，按回车即可直接粘贴到原输入框。如果升级后列表里已有勾选但仍不生效，请先选中旧条目点「-」移除再重新开启。" = "The clip has been copied to your clipboard (press ⌘V to paste).\n\nGrant Accessibility permission to Pastelet to paste directly into your previous app when pressing Return. If an older entry is already checked after an upgrade, select it, click \"-\" to remove it, and re-enable.";
+"前往授权…" = "Grant Permission…";
+"暂不开启" = "Not Now";
+"一键授权辅助功能…" = "Enable Accessibility…";
+"打开辅助功能设置" = "Open Accessibility Settings";
+"授予「小贴官网版」辅助功能权限后，回车将直接粘贴到原输入框（生效无需重启）。若升级后列表里已有勾选但仍显示未授权，请先选中旧条目点「-」移除后再重新勾选。" = "Grant Accessibility permission to Pastelet so pressing Return pastes directly into your previous app (takes effect immediately). If an older entry is already checked after an upgrade, remove it with \"-\" and re-enable.";
+"已获得辅助功能权限。选中卡片后按回车即可直接粘贴到原应用，⌘C 仅复制。" = "Accessibility permission granted. Press Return to paste directly into your previous app, or ⌘C to copy only.";
+
 /* Demo Content & Misc */
 "备忘录" = "Notes";
 "灵感" = "Ideas";

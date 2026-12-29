@@ -57,8 +57,12 @@ struct PreferencesView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Section("取用记录") {
+                    #if DIRECT_DIST && !APP_STORE
+                    DirectPastePermissionRow()
+                    #else
                     Text("选中卡片后，按回车复制并收起面板。回到原 App 后，按 ⌘V 粘贴。")
                         .font(.caption).foregroundStyle(.secondary)
+                    #endif
                 }
             }
             .formStyle(.grouped)
@@ -128,3 +132,44 @@ struct CloudSyncSettingsView: View {
         }
     }
 }
+
+#if DIRECT_DIST && !APP_STORE
+struct DirectPastePermissionRow: View {
+    @State private var authorized = DirectPasteService.isAuthorized
+    private let timer = Timer.publish(every: 1.0, on: .main, in: .common).autoconnect()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LabeledContent("回车直接粘贴") {
+                HStack(spacing: 6) {
+                    Circle().fill(authorized ? Color.green : Color.orange).frame(width: 7, height: 7)
+                    Text(L10n.tr(authorized ? "已开启" : "未授权（当前仅复制）"))
+                        .foregroundStyle(authorized ? .primary : .secondary)
+                }
+            }
+            if !authorized {
+                HStack(spacing: 10) {
+                    Button("一键授权辅助功能…") {
+                        _ = DirectPasteService.requestAccess(prompt: true)
+                        DirectPasteService.openAccessibilitySettings()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    Button("打开辅助功能设置") {
+                        DirectPasteService.openAccessibilitySettings()
+                    }
+                }
+                Text("授予「小贴官网版」辅助功能权限后，回车将直接粘贴到原输入框（生效无需重启）。若升级后列表里已有勾选但仍显示未授权，请先选中旧条目点「-」移除后再重新勾选。")
+                    .font(.caption).foregroundStyle(.secondary)
+            } else {
+                Text("已获得辅助功能权限。选中卡片后按回车即可直接粘贴到原应用，⌘C 仅复制。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .onAppear { authorized = DirectPasteService.isAuthorized }
+        .onReceive(timer) { _ in
+            let current = DirectPasteService.isAuthorized
+            if current != authorized { authorized = current }
+        }
+    }
+}
+#endif

@@ -70,11 +70,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         status.button?.action = #selector(statusClicked(_:))
         status.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
         statusItem = status
-        #if DIRECT_DIST && !APP_STORE
-        if !demo && DirectPasteClient.runningHelper() == nil {
-            DirectPasteClient.startHelper()
-        }
-        #endif
         #if SANDBOX_CANDIDATE
         if SandboxCandidateAcceptance.startIfRequested(controller: controller) { return }
         #endif
@@ -106,9 +101,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(withTitle: L10n.fmt("打开 %@", AppBrand.name), action: #selector(showShelf), keyEquivalent: "")
             menu.addItem(withTitle: L10n.tr("粘贴栈"), action: #selector(toggleStack), keyEquivalent: "")
             menu.addItem(withTitle: L10n.tr(!controller.privacy.allowsRecording ? "启用记录…" : controller.paused ? "继续记录" : "暂停记录"), action: #selector(togglePause), keyEquivalent: "")
-            #if DIRECT_DIST && !APP_STORE
-            menu.addItem(withTitle: L10n.tr("启动直贴助手…"), action: #selector(startPasteHelper), keyEquivalent: "")
-            #endif
             menu.addItem(withTitle: L10n.tr("设置…"), action: #selector(settings), keyEquivalent: ",")
             menu.addItem(.separator())
             menu.addItem(withTitle: L10n.fmt("退出 %@", AppBrand.name), action: #selector(quit), keyEquivalent: "q")
@@ -122,9 +114,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func showShelf() { controller.showShelf() }
     @objc private func toggleStack() { controller.toggleStack() }
     @objc private func togglePause() { controller.toggleRecordingPause() }
-    #if DIRECT_DIST && !APP_STORE
-    @objc private func startPasteHelper() { DirectPasteClient.startHelper() }
-    #endif
     @objc private func settings() { controller.openSettings() }
     @objc private func quit() { NSApp.terminate(nil) }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
