@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pastelet-admin",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "pastelet-admin.luxbitlabs.com",
+      "custom_domain": true
+    }
+  ]
+}
