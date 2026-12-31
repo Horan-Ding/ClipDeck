@@ -86,6 +86,64 @@ PRIVACY_SECTIONS = [
     ),
 ]
 
+TERMS_SECTIONS = [
+    (
+        'Acceptance of Terms',
+        f'By downloading, installing, or using {app_name} (the "Software"), you agree to these Terms of Service. The Software is published by haoran ding ({brand}).'
+    ),
+    (
+        'Merchant of Record & Checkout',
+        f'Our order process for {app_name} Direct Edition is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all Direct Edition orders, handles customer billing inquiries, sales tax/VAT collection, invoicing, and refunds. Mac App Store purchases are billed and processed by Apple.'
+    ),
+    (
+        'License Grant & Scope',
+        f'Purchasing a {app_name} Direct Edition lifetime license (${price_usd} one-time) grants you a personal, non-exclusive, non-transferable license to use {app_name} on macOS devices signed in to your Apple iCloud account. You may not redistribute, resell, reverse engineer, or share your license key with third parties.'
+    ),
+    (
+        'Free Trial & Expiry Behavior',
+        f'The Direct Edition includes a {direct_trial}-day free trial with no credit card required and no automatic charges. When a trial ends without an active license, your existing clipboard history remains readable, searchable, copyable, exportable, and deletable; capturing new clips, editing, organizing, and Paste Stack require an active license.'
+    ),
+    (
+        'License Restoration & Revocation',
+        'Direct Edition licenses are bound to your Apple iCloud account identity upon redemption so you can restore your license on another Mac signed in to the same iCloud account. Licenses refunded or obtained through fraud or chargeback may be revoked.'
+    ),
+    (
+        'Updates & Compatibility',
+        f'{app_name} requires macOS {min_macos} or later on Apple Silicon or Intel Macs. We provide bug fixes and compatibility updates on a best-effort basis without guaranteeing indefinite support for future macOS versions.'
+    ),
+    (
+        'Disclaimer & Limitation of Liability',
+        f'The Software is provided "as is" without warranties of any kind. To the maximum extent permitted by applicable law, {brand} shall not be liable for indirect, incidental, or consequential damages, including loss of clipboard data or unsaved work.'
+    ),
+    (
+        'Contact',
+        f'For questions regarding these Terms of Service or your license, contact {email}.'
+    ),
+]
+
+REFUND_SECTIONS = [
+    (
+        '14-Day Refund Guarantee (Direct Edition)',
+        f'If {app_name} Direct Edition does not fit your workflow, you may request a full refund within 14 calendar days of purchase—no hoops or complicated forms required.'
+    ),
+    (
+        'How to Request a Refund',
+        f'Direct Edition purchases are processed by Paddle.com (our Merchant of Record). You can request a refund directly through your Paddle order receipt link, or email {email} with your order number or purchase email and we will coordinate the refund promptly.'
+    ),
+    (
+        'What Happens After a Refund',
+        'Once a Direct Edition refund is approved, the associated license key is revoked and the app returns to read-only post-trial mode. Your existing local clipboard history on your Mac is never deleted automatically.'
+    ),
+    (
+        'Mac App Store Purchases',
+        'Purchases made through the Mac App Store are billed and managed directly by Apple. To request a refund for a Mac App Store purchase, please visit reportaproblem.apple.com and sign in with your Apple ID.'
+    ),
+    (
+        'Need Help First?',
+        f'If you ran into an issue with Direct Paste, macOS Accessibility permissions, or iCloud license activation, email {email} and we will be glad to help resolve it.'
+    ),
+]
+
 
 def header():
     return (
@@ -112,6 +170,8 @@ def footer():
         f'<a href="{E(brand_url)}" target="_blank" rel="noopener noreferrer">{E(brand)} ↗</a>'
         '<a href="/support/">Support</a>'
         '<a href="/privacy/">Privacy Policy</a>'
+        '<a href="/terms/">Terms of Service</a>'
+        '<a href="/refund/">Refund Policy</a>'
         '<a href="https://hk.jisuibenxin.com/xiaotie/" hreflang="zh-CN">中文版 ↗</a>'
         f'<a href="mailto:{E(email)}">{E(email)}</a>'
         '</nav></div></div></footer>'
@@ -385,6 +445,50 @@ def privacy_page():
     )
 
 
+def terms_page():
+    toc = ''.join(f'<a href="#terms-{i}">{E(title)}</a>' for i, (title, _) in enumerate(TERMS_SECTIONS, 1))
+    body = ''.join(
+        f'<section class="legal-section" id="terms-{i}"><h2>{i:02d} · {E(title)}</h2><p>{E(text)}</p></section>'
+        for i, (title, text) in enumerate(TERMS_SECTIONS, 1)
+    )
+    content = (
+        '<div class="wrap"><div class="page-intro">'
+        f'<p class="breadcrumb"><a href="/">{E(app_name)}</a> / Terms of Service</p>'
+        f'<h1>{E(app_name)} Terms of Service</h1>'
+        f'<p>Updated {E(updated)} · Publisher: haoran ding ({E(brand)})<br>Clear licensing terms for {E(app_name)} Direct Edition (billed via Paddle.com) and Mac App Store Edition.</p></div>'
+        f'<div class="legal-layout"><nav class="legal-toc" aria-label="Terms sections">{toc}<a href="/refund/">Refund Policy ↗</a><a href="/privacy/">Privacy Policy ↗</a></nav>'
+        f'<div>{body}</div></div></div>'
+    )
+    return frame(
+        f'{app_name} Terms of Service · {brand}',
+        f'Terms of Service, Paddle.com Merchant of Record disclosure, license grant, and trial rules for {app_name}.',
+        content,
+        '/terms/'
+    )
+
+
+def refund_page():
+    toc = ''.join(f'<a href="#refund-{i}">{E(title)}</a>' for i, (title, _) in enumerate(REFUND_SECTIONS, 1))
+    body = ''.join(
+        f'<section class="legal-section" id="refund-{i}"><h2>{i:02d} · {E(title)}</h2><p>{E(text)}</p></section>'
+        for i, (title, text) in enumerate(REFUND_SECTIONS, 1)
+    )
+    content = (
+        '<div class="wrap"><div class="page-intro">'
+        f'<p class="breadcrumb"><a href="/">{E(app_name)}</a> / Refund Policy</p>'
+        f'<h1>{E(app_name)} Refund Policy</h1>'
+        f'<p>Updated {E(updated)} · 14-day full refund guarantee for Direct Edition purchases via Paddle.com.</p></div>'
+        f'<div class="legal-layout"><nav class="legal-toc" aria-label="Refund sections">{toc}<a href="/terms/">Terms of Service ↗</a><a href="/support/">Support ↗</a></nav>'
+        f'<div>{body}</div></div></div>'
+    )
+    return frame(
+        f'{app_name} Refund Policy · {brand}',
+        f'14-day refund policy for {app_name} Direct Edition (via Paddle.com) and Mac App Store purchases.',
+        content,
+        '/refund/'
+    )
+
+
 def missing_page():
     content = (
         '<div class="wrap"><section class="not-found">'
@@ -422,13 +526,19 @@ shutil.copyfile(ROOT / 'Assets/AppIcon.svg', site / 'assets/pastelet-icon.svg')
 (site / 'index.html').write_text(home_page())
 (site / '404.html').write_text(missing_page())
 
-for route, content in [('support', support_page()), ('privacy', privacy_page()), ('private', privacy_page())]:
+for route, content in [
+    ('support', support_page()),
+    ('privacy', privacy_page()),
+    ('private', privacy_page()),
+    ('terms', terms_page()),
+    ('refund', refund_page()),
+]:
     (site / f'{route}.html').write_text(content)
     (site / route).mkdir()
     (site / route / 'index.html').write_text(content)
 
 (site / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n')
-sitemap_paths = ['/', '/support/', '/privacy/']
+sitemap_paths = ['/', '/support/', '/privacy/', '/terms/', '/refund/']
 locations = ''.join(f'<url><loc>{origin}{p}</loc></url>' for p in sitemap_paths)
 (site / 'sitemap.xml').write_text(
     f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locations}</urlset>'
